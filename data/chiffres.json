@@ -899,15 +899,16 @@
    },
    {
     "id": "sahel-deplaces",
-    "v": "4,1 millions",
-    "n": 4100000,
-    "q": "personnes déplacées dans le Sahel central",
-    "p": "Juin 2026",
-    "t": "estime",
-    "s": "HCR, tendances à mi-année",
-    "u": "https://www.unhcr.org/global-trends",
-    "d": "novembre 2026",
-    "c": "corpus"
+    "v": "près de 4 millions",
+    "n": 4000000,
+    "q": "personnes déplacées de force au Burkina Faso, au Mali et au Niger, ou réfugiées dans les pays voisins",
+    "p": "Octobre 2026",
+    "t": "declare",
+    "s": "HCR, via ONU Info",
+    "u": "https://news.un.org/fr/story/2026/10/1159637",
+    "d": "9 octobre 2026",
+    "c": "presse",
+    "l": "Le document de départ donnait 4,1 millions."
    }
   ]
  },
@@ -2031,14 +2032,14 @@
     "id": "evitement",
     "v": "42 %",
     "n": 42,
-    "q": "des gens évitent parfois ou souvent les informations",
-    "p": "Enquête 2026",
+    "q": "des gens évitent parfois ou souvent les informations, contre 29 % en 2017",
+    "p": "Enquête 2026, 48 pays et territoires",
     "t": "estime",
-    "s": "Reuters Institute, Digital News Report 2026",
+    "s": "Institut Reuters, Digital News Report 2026",
     "u": "https://reutersinstitute.politics.ox.ac.uk/digital-news-report/2026/dnr-executive-summary",
     "d": "16 juin 2026",
-    "c": "corpus",
-    "l": "Enquête en ligne, dans une cinquantaine de pays."
+    "c": "source",
+    "l": "Enquête en ligne, 97 520 personnes interrogées."
    }
   ]
  },
@@ -2125,10 +2126,10 @@
     "q": "habitants sur Terre, environ",
     "p": "1er juillet 2026",
     "t": "modele",
-    "s": "ONU, World Population Prospects 2024",
-    "u": "https://ourworldindata.org/births-and-deaths",
+    "s": "ONU, World Population Prospects 2024, via StatisticsTimes",
+    "u": "https://statisticstimes.com/demographics/world-population.php",
     "d": "projection de 2024",
-    "c": "corpus"
+    "c": "presse"
    }
   ]
  },
@@ -2188,10 +2189,10 @@
     "q": "décès de plus que de naissances en France, une première depuis 1945",
     "p": "Année 2025",
     "t": "declare",
-    "s": "INSEE",
-    "u": "https://www.insee.fr/fr/statistiques/8719824",
+    "s": "Insee, via Maire-info",
+    "u": "https://www.maire-info.com/da%C2%A9mographie/en-2025-pour-la-premiere-fois-depuis-1945-il-y-a-eu-plus-de-deces-que-de-naissances-en-france-article-30371",
     "d": "janvier 2026",
-    "c": "corpus",
+    "c": "presse",
     "l": "Provisoire : 645 000 naissances et 651 000 décès."
    },
    {
@@ -2199,12 +2200,13 @@
     "v": "24 %",
     "n": 24,
     "q": "des Wallons sont satisfaits du fonctionnement de la démocratie, 50 % sont insatisfaits",
-    "p": "Enquête 2026",
+    "p": "Mars et avril 2026",
     "t": "estime",
     "s": "Enquête nationale de la RTBF, via l'IWEPS",
     "u": "https://www.iweps.be/article_de_ndp/recul-democratique-mondial-une-tendance-lourde-et-des-desaccords-de-mesure-sur-fond-de-decrochage-americain/",
-    "d": "2026",
-    "c": "corpus"
+    "d": "4 novembre 2026",
+    "c": "presse",
+    "l": "Panel en ligne, par quotas. Ne se compare pas aux enquêtes précédentes."
    }
   ]
  },
@@ -3244,31 +3246,31 @@
     "s": "Eurostat, Logement en Europe 2026",
     "u": "https://ec.europa.eu/eurostat/web/interactive-publications/housing",
     "d": "novembre 2026",
-    "c": "corpus"
+    "c": "source"
    },
    {
     "id": "ue-surpeuple",
     "v": "17 %",
     "n": 17,
-    "q": "des habitants de l'Union vivent dans un logement surpeuplé",
+    "q": "des habitants de l'Union vivent dans un logement surpeuplé, contre 19 % en 2010",
     "p": "Union européenne, 2025",
     "t": "estime",
     "s": "Eurostat, Logement en Europe 2026",
     "u": "https://ec.europa.eu/eurostat/web/interactive-publications/housing",
     "d": "novembre 2026",
-    "c": "corpus"
+    "c": "source"
    },
    {
     "id": "logement-social",
     "v": "40 %",
     "n": 40,
-    "q": "de pauvreté en moins parmi les ménages flamands qui ont obtenu un logement social",
+    "q": "de pauvreté en moins parmi les ménages qui ont obtenu un logement social en Flandre",
     "p": "Étude citée en 2026",
     "t": "modele",
-    "s": "Housing Europe",
+    "s": "Conseil de l'Union européenne, via Housing Europe",
     "u": "https://www.housingeurope.eu/wp-content/uploads/2026/05/eu-reports-on-housing-2025-2026_digital.pdf",
     "d": "mai 2026",
-    "c": "corpus"
+    "c": "presse"
    },
    {
     "id": "inflation-fr",
@@ -3299,12 +3301,13 @@
     "v": "1 731 €",
     "n": 1731,
     "q": "d'intérêts de la dette publique par adulte en Belgique, 89 % de plus qu'en 2022",
-    "p": "Année 2026",
-    "t": "declare",
-    "s": "deficit.be, d'après les comptes publics",
+    "p": "Prévision pour 2026",
+    "t": "modele",
+    "s": "Commission européenne, via deficit.be",
     "u": "https://deficit.be/methode/",
-    "d": "2026",
-    "c": "corpus"
+    "d": "17 novembre 2026",
+    "c": "presse",
+    "l": "16,5 milliards d'euros en tout. Le calcul par adulte est du site."
    },
    {
     "id": "dette-interets",
@@ -3318,6 +3321,19 @@
     "d": "2026",
     "c": "source",
     "l": "Les pays en développement ont payé 995 milliards de dollars d'intérêts nets en 2025."
+   },
+   {
+    "id": "be-pouvoir-achat",
+    "v": "1,4 %",
+    "n": 1.4,
+    "q": "de pouvoir d'achat perdu par les Belges, une première baisse depuis 2022",
+    "p": "Année 2026",
+    "t": "modele",
+    "s": "Banque nationale de Belgique, via Econostrum",
+    "u": "https://econostrum.info/belgique/pouvoir-dachat-les-belges-sappauvrissent-en-2026/",
+    "d": "20 décembre 2026",
+    "c": "presse",
+    "l": "Projection du 18 décembre."
    }
   ]
  },
@@ -3398,27 +3414,27 @@
    },
    {
     "id": "anemie",
-    "v": "605 millions",
-    "n": 605000000,
-    "q": "femmes de 15 à 49 ans anémiées, 30,7 % contre 27,6 % en 2012",
+    "v": "30,7 %",
+    "n": 30.7,
+    "q": "des femmes de 15 à 49 ans sont anémiées, sans progrès en dix ans",
     "p": "Année 2023",
     "t": "estime",
-    "s": "OMS, statistiques mondiales de santé 2026",
-    "u": "https://thebloodtrials.org/woman-2/comment-maternal-mortality-and-anaemia-in-the-world-health-statistics-2026/",
-    "d": "2026",
-    "c": "corpus"
+    "s": "OMS, statistiques sanitaires mondiales 2026",
+    "u": "https://www.who.int/news/item/13-05-2026-global-health-gains-face-threat-of-reversal",
+    "d": "13 mai 2026",
+    "c": "source"
    },
    {
     "id": "plainte",
     "v": "7 %",
     "n": 7,
-    "q": "des femmes victimes de violences les ont signalées à la police",
-    "p": "Données de plusieurs pays",
+    "q": "des femmes victimes de violences sont allées à la police",
+    "p": "Données de 54 pays",
     "t": "estime",
     "s": "ONU Femmes",
-    "u": "https://knowledge.unwomen.org/fr/articles/faits-et-chiffres/faits-et-chiffres-mettre-fin-a-la-violence-a-legard-des-femmes",
-    "d": "2025",
-    "c": "corpus"
+    "u": "https://www.unwomen.org/en/news-stories/press-release/2026/11/only-seven-per-cent-of-women-survivors-of-violence-go-to-the-police-as-justice-fails-them-from-the-first-report-to-the-courtroom",
+    "d": "23 novembre 2026",
+    "c": "source"
    },
    {
     "id": "reformes",
@@ -3460,7 +3476,7 @@
     "s": "OCHA, via ReliefWeb",
     "u": "https://reliefweb.int/report/mozambique/southern-africa-heavy-rains-and-floods-flash-update-no-3-17-february-2026",
     "d": "17 février 2026",
-    "c": "corpus"
+    "c": "source"
    },
    {
     "id": "maysak",
@@ -3509,13 +3525,14 @@
     "id": "prevu-inflation-be",
     "v": "1,9 %",
     "n": 1.9,
-    "q": "de hausse des prix attendue en Belgique sur l'année ; elle a été de 3,7 % en moyenne",
+    "q": "de hausse des prix attendue en Belgique sur l'année",
     "p": "Prévision pour 2026",
     "t": "modele",
-    "s": "Bureau fédéral du Plan et Banque nationale de Belgique",
-    "u": "https://www.plan.be/",
-    "d": "février et décembre 2026",
-    "c": "corpus"
+    "s": "Institut des comptes nationaux",
+    "u": "https://news.belgium.be/fr/node/42954/pdf",
+    "d": "14 février 2026",
+    "c": "source",
+    "l": "Le Bureau fédéral du Plan attendait 1,8 % en janvier."
    },
    {
     "id": "prevu-temperature",
@@ -3552,6 +3569,19 @@
     "u": "https://www.rescue.org/press-release/irc-emergency-watchlist-2026-new-world-disorder-driving-unprecedented-humanitarian",
     "d": "16 décembre 2025",
     "c": "source"
+   },
+   {
+    "id": "inflation-be-2026",
+    "v": "3,7 %",
+    "n": 3.7,
+    "q": "de hausse des prix en Belgique en moyenne sur l'année, contre 3 % en 2025",
+    "p": "Année 2026",
+    "t": "modele",
+    "s": "Banque nationale de Belgique, via Econostrum",
+    "u": "https://econostrum.info/belgique/pouvoir-dachat-les-belges-sappauvrissent-en-2026/",
+    "d": "20 décembre 2026",
+    "c": "presse",
+    "l": "Projection du 18 décembre."
    }
   ]
  },
@@ -3568,7 +3598,7 @@
     "s": "ONU, World Population Prospects 2024, via PopulationPyramids",
     "u": "https://www.populationpyramids.org/life-expectancy-by-country",
     "d": "projection de 2024",
-    "c": "corpus",
+    "c": "presse",
     "l": "Une moyenne calculée comme si les conditions de l'année duraient toute la vie."
    },
    {
@@ -3581,7 +3611,7 @@
     "s": "ONU, World Population Prospects 2024, via PopulationPyramids",
     "u": "https://www.populationpyramids.org/life-expectancy-by-country",
     "d": "projection de 2024",
-    "c": "corpus"
+    "c": "presse"
    },
    {
     "id": "fecondite",
@@ -3590,10 +3620,10 @@
     "q": "enfants par femme en moyenne dans le monde",
     "p": "Année 2026",
     "t": "modele",
-    "s": "ONU, World Population Prospects 2024, via PopulationPyramids",
-    "u": "https://www.populationpyramids.org/life-expectancy-by-country",
-    "d": "projection de 2024",
-    "c": "corpus"
+    "s": "ONU, World Population Prospects 2024, via StatisticsTimes",
+    "u": "https://www.statisticstimes.com/m/demographics/countries-by-fertility-rate.php",
+    "d": "19 mars 2026",
+    "c": "presse"
    },
    {
     "id": "fr-fecondite",
@@ -3602,10 +3632,10 @@
     "q": "enfant par femme en France, au plus bas depuis la fin de la Première Guerre mondiale",
     "p": "Année 2025",
     "t": "declare",
-    "s": "INSEE",
-    "u": "https://www.insee.fr/fr/statistiques/8719824",
+    "s": "Insee, via Maire-info",
+    "u": "https://www.maire-info.com/da%C2%A9mographie/en-2025-pour-la-premiere-fois-depuis-1945-il-y-a-eu-plus-de-deces-que-de-naissances-en-france-article-30371",
     "d": "janvier 2026",
-    "c": "corpus",
+    "c": "presse",
     "l": "Provisoire."
    },
    {
@@ -3636,15 +3666,645 @@
    {
     "id": "japon",
     "v": "1,23 million",
-    "n": 1230000,
+    "n": 1231900,
     "q": "travailleurs étrangers que le Japon pourrait accueillir",
-    "p": "D'ici mars 2029",
+    "p": "Jusqu'en mars 2029",
     "t": "declare",
-    "s": "Think Global Health",
-    "u": "https://www.thinkglobalhealth.org/article/best-of-2026-a-year-of-global-health-analyses",
+    "s": "Gouvernement japonais, via Jiji Press",
+    "u": "https://www.nippon.com/en/news/yjj2026012300523",
+    "d": "23 janvier 2026",
+    "c": "presse",
+    "l": "Un plafond. Ce n'est pas une prévision."
+   }
+  ]
+ },
+ {
+  "theme": "handicap",
+  "chiffres": [
+   {
+    "id": "fasher-handicap",
+    "v": "plus de 10",
+    "n": 10,
+    "q": "personnes exécutées devant une cinquantaine de prisonniers près d'El Fasher, au Soudan, la plupart avec un handicap physique",
+    "p": "26 octobre 2025",
+    "t": "declare",
+    "s": "Un témoin de 33 ans, à Human Rights Watch",
+    "u": "https://www.hrw.org/news/2026/02/24/sudan-people-with-disabilities-targeted-in-north-darfur",
+    "d": "24 février 2026",
+    "c": "source",
+    "l": "Le récit d'un survivant. L'ONG a interrogé 22 témoins et n'avance pas de total."
+   },
+   {
+    "id": "gaza-blesses-vie",
+    "v": "45 000",
+    "n": 45000,
+    "q": "blessés de Gaza garderont des séquelles pour la vie, environ",
+    "p": "Octobre 2023 à décembre 2026",
+    "t": "estime",
+    "s": "OMS, via Türkiye Today",
+    "u": "https://www.turkiyetoday.com/region/nearly-45000-in-gaza-face-life-changing-war-injuries-who-says-3234802",
+    "d": "18 décembre 2026",
+    "c": "presse"
+   },
+   {
+    "id": "gaza-protheses",
+    "v": "21 %",
+    "n": 21,
+    "q": "des personnes amputées examinées à Gaza ont une prothèse ; 16 % sont des enfants",
+    "p": "Décembre 2026",
+    "t": "compte",
+    "s": "OMS, via Türkiye Today",
+    "u": "https://www.turkiyetoday.com/region/nearly-45000-in-gaza-face-life-changing-war-injuries-who-says-3234802",
+    "d": "18 décembre 2026",
+    "c": "presse",
+    "l": "2 758 personnes examinées. Au rythme actuel, il faudrait environ six ans pour les appareiller toutes."
+   },
+   {
+    "id": "ukraine-handicap",
+    "v": "3,4 millions",
+    "n": 3400000,
+    "q": "personnes handicapées en Ukraine, 600 000 de plus qu'avant l'invasion",
+    "p": "Juin 2026",
+    "t": "declare",
+    "s": "Médiateur ukrainien des droits humains, via Ukrinform",
+    "u": "https://ukrinform.net/rubric-society/4132988-war-increases-number-of-people-with-disabilities-in-ukraine-by-600000-ombudsman-representative-tells-un.html",
+    "d": "12 juin 2026",
+    "c": "presse",
+    "l": "Agence d'État ukrainienne. Dont 231 000 enfants."
+   },
+   {
+    "id": "handicap-aide",
+    "v": "38 millions",
+    "n": 38000000,
+    "q": "personnes handicapées ont besoin d'une aide humanitaire, au moins",
+    "p": "Décembre 2026",
+    "t": "estime",
+    "s": "ONU Info",
+    "u": "https://news.un.org/en/story/2026/12/1168921",
+    "d": "3 décembre 2026",
+    "c": "source"
+   },
+   {
+    "id": "handicap-lois",
+    "v": "plus de 90 %",
+    "n": 90,
+    "q": "des pays ont une loi ou une politique sur le handicap",
+    "p": "Décembre 2026",
+    "t": "declare",
+    "s": "ONU Info",
+    "u": "https://news.un.org/en/story/2026/12/1168921",
+    "d": "3 décembre 2026",
+    "c": "source"
+   },
+   {
+    "id": "be-emploi-handicap",
+    "v": "45 %",
+    "n": 45,
+    "q": "des personnes handicapées ont un emploi en Belgique, contre 78 % des autres",
+    "p": "Avis de 2026",
+    "t": "estime",
+    "s": "Unia",
+    "u": "https://www.unia.be/files/Avis-relatif-%C3%A0-la-limitation-des-allocations-de-ch%C3%B4mage-dans-le-temps-2026-r%C3%A9sum%C3%A9.pdf",
+    "d": "28 mai 2026",
+    "c": "source"
+   },
+   {
+    "id": "be-chomage-handicap",
+    "v": "54 000",
+    "n": 54000,
+    "q": "chômeurs belges sur 336 000 déclarent un handicap ou une limitation, près d'un sur six",
+    "p": "Avis de 2026",
+    "t": "estime",
+    "s": "Unia",
+    "u": "https://www.unia.be/files/Avis-relatif-%C3%A0-la-limitation-des-allocations-de-ch%C3%B4mage-dans-le-temps-2026-r%C3%A9sum%C3%A9.pdf",
+    "d": "28 mai 2026",
+    "c": "source"
+   },
+   {
+    "id": "be-pauvrete-handicap",
+    "v": "15,1 %",
+    "n": 15.1,
+    "q": "des personnes handicapées ont un revenu sous le seuil de pauvreté en Belgique, contre 21,3 % en 2019",
+    "p": "Année 2025",
+    "t": "estime",
+    "s": "SPF Sécurité sociale, via Belga",
+    "u": "https://www.dhnet.be/dernieres-depeches/2026/11/30/le-risque-de-pauvrete-pour-les-personnes-handicapees-en-forte-baisse-depuis-2019-QFLDGNOCX5B35JV6GGMQ3D5KKA/",
+    "d": "30 novembre 2026",
+    "c": "presse",
+    "l": "L'indicateur ne tient pas compte de ce que coûte le handicap. 10,4 % pour l'ensemble des 16 à 64 ans."
+   },
+   {
+    "id": "be-attente-handicap",
+    "v": "5 000",
+    "n": 5000,
+    "q": "personnes attendent une place en centre de jour ou d'hébergement en Belgique francophone, environ",
+    "p": "Novembre 2025",
+    "t": "declare",
+    "s": "Familles et associations, via la RTBF",
+    "u": "https://www.rtbf.be/article/des-familles-interpellent-les-deputes-face-au-manque-criant-de-places-d-accueil-pour-les-personnes-en-situation-de-handicap-11626241",
+    "d": "3 novembre 2025",
+    "c": "presse"
+   },
+   {
+    "id": "fr-aesh",
+    "v": "39 696",
+    "n": 39696,
+    "q": "élèves handicapés attendent en France l'accompagnement auquel ils ont droit, soit 11 % d'entre eux",
+    "p": "5 octobre 2026",
+    "t": "declare",
+    "s": "Ministère français de l'Éducation nationale, via professeurs-des-ecoles.com",
+    "u": "https://www.professeurs-des-ecoles.com/2026/11/13/pres-de-40-000-eleves-sans-aesh-un-an-apres-la-situation-reste-bloquee/",
+    "d": "13 novembre 2026",
+    "c": "presse",
+    "l": "42 125 un an plus tôt."
+   }
+  ]
+ },
+ {
+  "theme": "sahel",
+  "chiffres": [
+   {
+    "id": "sahel-2020",
+    "v": "2 millions",
+    "n": 2000000,
+    "q": "personnes déplacées de force dans le Sahel central",
+    "p": "Octobre 2020",
+    "t": "declare",
+    "s": "HCR, via ONU Info",
+    "u": "https://news.un.org/fr/story/2026/10/1159637",
+    "d": "9 octobre 2026",
+    "c": "presse"
+   },
+   {
+    "id": "sahel-refugies",
+    "v": "818 000",
+    "n": 818000,
+    "q": "réfugiés et demandeurs d'asile du Sahel central, parmi les déplacés",
+    "p": "Octobre 2026",
+    "t": "declare",
+    "s": "HCR, via ONU Info",
+    "u": "https://news.un.org/fr/story/2026/10/1159637",
+    "d": "9 octobre 2026",
+    "c": "presse",
+    "l": "Dont près de 500 000 Burkinabè et 334 000 Maliens."
+   },
+   {
+    "id": "sahel-argent",
+    "v": "27 %",
+    "n": 27,
+    "q": "de l'argent demandé pour le Sahel a été versé au HCR",
+    "p": "Octobre 2026",
+    "t": "declare",
+    "s": "HCR, via ONU Info",
+    "u": "https://news.un.org/fr/story/2026/10/1159637",
+    "d": "9 octobre 2026",
+    "c": "presse",
+    "l": "329,6 millions de dollars demandés."
+   },
+   {
+    "id": "koro",
+    "v": "45 hectares",
+    "n": 45,
+    "q": "cultivés ensemble à Koro, au Mali, par des réfugiés burkinabè et des habitants, contre 21 un an plus tôt",
+    "p": "Année 2026",
+    "t": "declare",
+    "s": "HCR, via ONU Info",
+    "u": "https://news.un.org/fr/story/2026/10/1159637",
+    "d": "9 octobre 2026",
+    "c": "presse"
+   },
+   {
+    "id": "bf-armee",
+    "v": "523",
+    "n": 523,
+    "q": "civils tués au Burkina Faso par l'armée et ses supplétifs",
+    "p": "Année 2025",
+    "t": "compte",
+    "s": "ACLED, via Reuters",
+    "u": "https://whtc.com/2026/04/02/burkina-mali-troops-kill-more-civilians-than-jihadists-do-data-shows/",
+    "d": "2 avril 2026",
+    "c": "presse"
+   },
+   {
+    "id": "bf-jihad",
+    "v": "339",
+    "n": 339,
+    "q": "civils tués au Burkina Faso par les groupes djihadistes",
+    "p": "Année 2025",
+    "t": "compte",
+    "s": "ACLED, via Reuters",
+    "u": "https://whtc.com/2026/04/02/burkina-mali-troops-kill-more-civilians-than-jihadists-do-data-shows/",
+    "d": "2 avril 2026",
+    "c": "presse"
+   },
+   {
+    "id": "ml-armee",
+    "v": "918",
+    "n": 918,
+    "q": "civils tués au Mali par l'armée et les paramilitaires russes",
+    "p": "Année 2025",
+    "t": "compte",
+    "s": "ACLED, via Reuters",
+    "u": "https://whtc.com/2026/04/02/burkina-mali-troops-kill-more-civilians-than-jihadists-do-data-shows/",
+    "d": "2 avril 2026",
+    "c": "presse"
+   },
+   {
+    "id": "ml-jihad",
+    "v": "232",
+    "n": 232,
+    "q": "civils tués au Mali par les groupes djihadistes",
+    "p": "Année 2025",
+    "t": "compte",
+    "s": "ACLED, via Reuters",
+    "u": "https://whtc.com/2026/04/02/burkina-mali-troops-kill-more-civilians-than-jihadists-do-data-shows/",
+    "d": "2 avril 2026",
+    "c": "presse"
+   },
+   {
+    "id": "sahel-onu",
+    "v": "2 640",
+    "n": 2640,
+    "q": "civils tués au Burkina Faso, au Mali et au Niger",
+    "p": "Janvier à mars 2026",
+    "t": "compte",
+    "s": "ONU, via le Centre mondial pour la responsabilité de protéger",
+    "u": "https://www.globalr2p.org/countries/mali/",
+    "d": "16 novembre 2026",
+    "c": "presse",
+    "l": "Ce nombre dépasse de loin les décomptes d'ACLED. Je n'ai pas trouvé d'explication publiée."
+   },
+   {
+    "id": "sahel-islamistes",
+    "v": "9 800",
+    "n": 9800,
+    "q": "morts liées aux groupes islamistes armés au Sahel, environ",
+    "p": "Un an, jusqu'à la mi-2026",
+    "t": "compte",
+    "s": "Centre d'études stratégiques de l'Afrique",
+    "u": "https://africacenter.org/spotlight/security-sahel-juntas-stifle-civilians/",
+    "d": "14 juillet 2026",
+    "c": "source",
+    "l": "Un institut du ministère américain de la Défense. L'article ne dit pas si les combattants sont comptés."
+   },
+   {
+    "id": "soubo",
+    "v": "24",
+    "n": 24,
+    "q": "civils tués par le JNIM sur le site d'orpaillage de Soubo, au Burkina Faso",
+    "p": "1er septembre 2026",
+    "t": "compte",
+    "s": "Human Rights Watch",
+    "u": "https://www.hrw.org/news/2026/11/04/burkina-faso-islamist-armed-group-targets-civilians",
+    "d": "4 novembre 2026",
+    "c": "source"
+   },
+   {
+    "id": "madeni",
+    "v": "30",
+    "n": 30,
+    "q": "civils tués à Madéni, au Burkina Faso, au moins, dont des femmes et des enfants",
+    "p": "21 décembre 2026",
+    "t": "declare",
+    "s": "Habitants, à l'AFP",
+    "u": "https://fr.news.yahoo.com/au-moins-30-civils-dont-155709077.html",
+    "d": "24 décembre 2026",
+    "c": "presse",
+    "l": "Aucune confirmation officielle. Les témoins ne s'accordent pas sur les auteurs. Un habitant parle de plus de 50 morts."
+   },
+   {
+    "id": "sahel-ecoles",
+    "v": "14 800",
+    "n": 14800,
+    "q": "écoles fermées à cause de la violence au Sahel central, ce qui prive de classe 3 millions d'enfants",
+    "p": "Milieu de 2025",
+    "t": "declare",
+    "s": "ONU, centre de Bruxelles",
+    "u": "https://unric.org/en/central-sahel-mali-burkina-faso-and-niger-three-countries-on-the-brink/",
+    "d": "13 mai 2026",
+    "c": "source"
+   }
+  ]
+ },
+ {
+  "theme": "prison",
+  "chiffres": [
+   {
+    "id": "be-detenus",
+    "v": "13 582",
+    "n": 13582,
+    "q": "personnes détenues en Belgique, pour 11 428 places",
+    "p": "28 décembre 2026",
+    "t": "declare",
+    "s": "Administration pénitentiaire, via la RTBF",
+    "u": "https://www.rtbf.be/article/greve-dans-les-prisons-fin-du-mouvement-de-grogne-dans-les-prisons-belges-11835765",
+    "d": "30 décembre 2026",
+    "c": "presse"
+   },
+   {
+    "id": "be-matelas",
+    "v": "529",
+    "n": 529,
+    "q": "détenus dorment sur un matelas posé au sol en Belgique",
+    "p": "21 décembre 2026",
+    "t": "declare",
+    "s": "Syndicat, via la RTBF",
+    "u": "https://www.rtbf.be/article/greve-dans-les-prisons-fin-du-mouvement-de-grogne-dans-les-prisons-belges-11835765",
+    "d": "30 décembre 2026",
+    "c": "presse"
+   },
+   {
+    "id": "haren",
+    "v": "1 443",
+    "n": 1443,
+    "q": "personnes détenues à la prison de Haren, à Bruxelles, prévue pour 1 190",
+    "p": "Novembre 2026",
+    "t": "declare",
+    "s": "RTBF",
+    "u": "https://www.rtbf.be/article/surpeuplee-et-en-manque-de-personnel-la-prison-de-haren-nous-a-ouvert-ses-portes-11828229",
+    "d": "10 décembre 2026",
+    "c": "presse"
+   },
+   {
+    "id": "be-detenus-ages",
+    "v": "719",
+    "n": 719,
+    "q": "détenus de plus de 60 ans en Belgique, 31 % de plus qu'en 2019",
+    "p": "Juin 2026",
+    "t": "declare",
+    "s": "L'Avenir",
+    "u": "https://www.lavenir.net/actu/belgique/2026/09/23/une-hausse-de-31-des-detenus-ages-en-belgique-a-quel-moment-il-devient-un-patient-VKOX7XOCZRBEZDKQYVIZFARNGQ/",
+    "d": "23 septembre 2026",
+    "c": "presse"
+   },
+   {
+    "id": "fr-detenus",
+    "v": "91 511",
+    "n": 91511,
+    "q": "personnes détenues en France, pour 63 434 places",
+    "p": "1er novembre 2026",
+    "t": "declare",
+    "s": "Ministère de la Justice, via l'AFP",
+    "u": "https://www.lnc.nc/article/nouveau-record-de-surpopulation-carcerale-en-france-avec-91-511-detenus",
+    "d": "2 décembre 2026",
+    "c": "presse"
+   },
+   {
+    "id": "fr-matelas",
+    "v": "9 297",
+    "n": 9297,
+    "q": "détenus dorment sur un matelas posé au sol en France, 43 % de plus en un an",
+    "p": "1er novembre 2026",
+    "t": "declare",
+    "s": "Ministère de la Justice, via l'AFP",
+    "u": "https://www.lnc.nc/article/nouveau-record-de-surpopulation-carcerale-en-france-avec-91-511-detenus",
+    "d": "2 décembre 2026",
+    "c": "presse"
+   },
+   {
+    "id": "detenus-monde",
+    "v": "11,6 millions",
+    "n": 11600000,
+    "q": "personnes en prison dans le monde",
+    "p": "Année 2024",
+    "t": "estime",
+    "s": "ONU, rapport 2026 sur les objectifs de développement durable",
+    "u": "https://unstats.un.org/sdgs/report/2026/extended-report/Extended-Report-2026_Goal-16.pdf",
+    "d": "juillet 2026",
+    "c": "source",
+    "l": "11,1 millions en 2015."
+   },
+   {
+    "id": "detenus-attente",
+    "v": "3,6 millions",
+    "n": 3600000,
+    "q": "d'entre elles attendent leur jugement, près d'un tiers",
+    "p": "Année 2024",
+    "t": "estime",
+    "s": "ONU, rapport 2026 sur les objectifs de développement durable",
+    "u": "https://unstats.un.org/sdgs/report/2026/extended-report/Extended-Report-2026_Goal-16.pdf",
+    "d": "juillet 2026",
+    "c": "source"
+   },
+   {
+    "id": "prisons-pleines",
+    "v": "65 %",
+    "n": 65,
+    "q": "des pays enferment plus de gens qu'ils n'ont de places",
+    "p": "Dernières données, rapport 2026",
+    "t": "declare",
+    "s": "ONU, rapport 2026 sur les objectifs de développement durable",
+    "u": "https://unstats.un.org/sdgs/report/2026/extended-report/Extended-Report-2026_Goal-16.pdf",
+    "d": "juillet 2026",
+    "c": "source"
+   },
+   {
+    "id": "salvador-prisons",
+    "v": "506",
+    "n": 506,
+    "q": "personnes mortes dans les prisons du Salvador sous l'état d'exception, dont quatre mineurs",
+    "p": "Mars 2022 à mars 2026",
+    "t": "compte",
+    "s": "Socorro Jurídico Humanitario, via El Salvador Now",
+    "u": "https://www.elsalvadornow.org/2026/03/31/ngo-reports-506-people-died-in-prisons-between-april-2022-and-march-2026-ong-informa-que-506-personas-fallecieron-en-centros-penitenciarios-entre-abril-de-2022-y-marzo-de-2026/",
+    "d": "31 mars 2026",
+    "c": "presse",
+    "l": "Un minimum, d'après l'ONG. 92 % des adultes étudiés sont morts sans que leur culpabilité ait été établie."
+   },
+   {
+    "id": "ice-morts",
+    "v": "33",
+    "n": 33,
+    "q": "personnes mortes en rétention pour immigrés aux États-Unis, un record",
+    "p": "1er janvier au 26 décembre 2026",
+    "t": "compte",
+    "s": "ICE, via The Guardian",
+    "u": "https://www.inkl.com/news/three-people-die-in-ice-custody-in-december-marking-grim-record",
+    "d": "décembre 2026",
+    "c": "presse",
+    "l": "Le record précédent était de 32, en 2004. L'administration conteste toute hausse, si l'on rapporte les morts au nombre de retenus."
+   },
+   {
+    "id": "be-detenus-1990",
+    "v": "6 500",
+    "n": 6500,
+    "q": "personnes détenues en Belgique, environ",
+    "p": "Année 1990",
+    "t": "declare",
+    "s": "RTBF",
+    "u": "https://www.rtbf.be/article/surpeuplee-et-en-manque-de-personnel-la-prison-de-haren-nous-a-ouvert-ses-portes-11828229",
+    "d": "10 décembre 2026",
+    "c": "presse"
+   },
+   {
+    "id": "be-bracelet",
+    "v": "3 000",
+    "n": 3000,
+    "q": "personnes sous bracelet électronique en Belgique, environ",
+    "p": "Décembre 2026",
+    "t": "declare",
+    "s": "RTBF",
+    "u": "https://www.rtbf.be/article/surpeuplee-et-en-manque-de-personnel-la-prison-de-haren-nous-a-ouvert-ses-portes-11828229",
+    "d": "10 décembre 2026",
+    "c": "presse"
+   }
+  ]
+ },
+ {
+  "theme": "metier",
+  "chiffres": [
+   {
+    "id": "oxy",
+    "v": "6",
+    "n": 6,
+    "q": "ouvriers morts dans l'incendie de la tour Oxy, à Bruxelles",
+    "p": "14 juillet 2026",
+    "t": "compte",
+    "s": "Auditorat du travail, via la RTBF",
+    "u": "https://www.rtbf.be/article/incendie-du-batiment-oxy-les-corps-des-six-victimes-identifies-11758765",
+    "d": "16 juillet 2026",
+    "c": "presse",
+    "l": "Environ 250 personnes travaillaient sur le chantier."
+   },
+   {
+    "id": "travail-morts",
+    "v": "près de 3 millions",
+    "n": 2930000,
+    "q": "personnes meurent chaque année de leur travail, dont 330 000 dans un accident et 2,6 millions d'une maladie",
+    "p": "Estimation de 2023",
+    "t": "estime",
+    "s": "Organisation internationale du travail",
+    "u": "https://www.ilo.org/resource/news/nearly-3-million-people-die-work-related-accidents-and-diseases",
+    "d": "26 novembre 2023",
+    "c": "source",
+    "l": "La dernière estimation mondiale que j'aie trouvée. Elle porte sur 2019."
+   },
+   {
+    "id": "travail-psy",
+    "v": "840 000",
+    "n": 840000,
+    "q": "morts par an liées aux risques psychosociaux au travail, comme le stress, au moins",
+    "p": "Rapport 2026",
+    "t": "modele",
+    "s": "Organisation internationale du travail, via BeSWIC",
+    "u": "https://beswic.be/fr/actualites-et-evenements/plus-de-840-000-deces-par-lies-aux-risques-psychosociaux-au-travail",
+    "d": "30 avril 2026",
+    "c": "presse"
+   },
+   {
+    "id": "be-travail-morts",
+    "v": "66",
+    "n": 66,
+    "q": "morts dans un accident du travail en Belgique, dont 34 sur le trajet",
+    "p": "Année 2025, provisoire",
+    "t": "declare",
+    "s": "Fedris",
+    "u": "https://www.rapport.fedris.be/fr/informer/",
     "d": "2026",
-    "c": "corpus",
-    "l": "Un plafond, pas une prévision."
+    "c": "source",
+    "l": "32 sur le lieu de travail et 34 sur le trajet."
+   },
+   {
+    "id": "be-travail-nouveaux",
+    "v": "25 %",
+    "n": 25,
+    "q": "des morts au travail en Belgique avaient moins d'un an d'ancienneté",
+    "p": "Accidents assurés par AXA",
+    "t": "declare",
+    "s": "AXA Belgium",
+    "u": "https://www.axa.be/fr/presse/2026/accidents-du-travail",
+    "d": "28 avril 2026",
+    "c": "source",
+    "l": "Un seul assureur, donc une partie des entreprises."
+   },
+   {
+    "id": "fr-travail-morts",
+    "v": "783",
+    "n": 783,
+    "q": "morts dans un accident du travail en France, et 344 autres sur le trajet",
+    "p": "Année 2025",
+    "t": "declare",
+    "s": "Assurance maladie",
+    "u": "https://www.assurance-maladie.ameli.fr/presse/2026-10-13-cp-sinistralite-2025",
+    "d": "13 octobre 2026",
+    "c": "source",
+    "l": "Plus de la moitié de ces morts sont des malaises. Avec les maladies professionnelles, le total est de 1 331."
+   },
+   {
+    "id": "fr-travail-chaleur",
+    "v": "9",
+    "n": 9,
+    "q": "accidents du travail mortels peut-être liés à la chaleur en France",
+    "p": "Année 2025",
+    "t": "declare",
+    "s": "Batiweb",
+    "u": "https://www.batiweb.com/actualites/prevention/drome-un-ouvrier-de-19-ans-decede-apres-un-malaise-sur-un-chantier-de-toiture-48838",
+    "d": "29 mai 2026",
+    "c": "presse"
+   },
+   {
+    "id": "habas",
+    "v": "19",
+    "n": 19,
+    "q": "ouvriers morts dans l'explosion de l'aciérie Habaş, à Aliağa, en Turquie",
+    "p": "9 novembre 2026",
+    "t": "compte",
+    "s": "İSİG, via Medyascope",
+    "u": "https://medyascope.tv/2026/11/13/isig-raporu-habasta-en-az-38-isci-hayatini-kaybetti/",
+    "d": "13 novembre 2026",
+    "c": "presse",
+    "l": "Au moins 38 ouvriers sont morts dans cette usine depuis 1999, d'après la même association."
+   },
+   {
+    "id": "turquie-travail",
+    "v": "2 110",
+    "n": 2110,
+    "q": "personnes mortes au travail en Turquie, au moins",
+    "p": "Janvier à novembre 2026",
+    "t": "compte",
+    "s": "İSİG, via İlkses",
+    "u": "https://ilkses.com.tr/gundem/guvencesizligin-bedeli-2-bin-110-can-oldu-473031",
+    "d": "29 décembre 2026",
+    "c": "presse",
+    "l": "Un décompte tenu par une association de travailleurs et de médecins."
+   },
+   {
+    "id": "baloutchistan",
+    "v": "91",
+    "n": 91,
+    "q": "mineurs morts au Baloutchistan, au Pakistan, dont 34 dans une seule explosion le 30 juillet",
+    "p": "Année 2026",
+    "t": "declare",
+    "s": "PTI, via Daily Excelsior",
+    "u": "https://www.dailyexcelsior.com/91-mine-workers-killed-in-accidents-in-pakistans-balochistan-this-year",
+    "d": "30 décembre 2026",
+    "c": "presse"
+   },
+   {
+    "id": "be-travail-2019",
+    "v": "109",
+    "n": 109,
+    "q": "morts dans un accident du travail en Belgique, dont 47 sur le trajet",
+    "p": "Année 2019",
+    "t": "declare",
+    "s": "Fedris, via la RTBF",
+    "u": "https://www.rtbf.be/article/les-accidents-de-travail-mortels-sont-en-baisse-mais-la-prevention-reste-essentielle-11716278",
+    "d": "28 avril 2026",
+    "c": "presse",
+    "l": "78 en 2024."
+   },
+   {
+    "id": "be-travail-classe",
+    "v": "53,9 %",
+    "n": 53.9,
+    "q": "des dossiers d'accident du travail classés sans suite par la justice belge",
+    "p": "Année 2024",
+    "t": "declare",
+    "s": "Ministère public, via La Libre",
+    "u": "https://www.lalibre.be/belgique/judiciaire/2026/07/29/la-justice-belge-classe-sans-suite-plus-de-la-moitie-des-dossiers-daccidents-du-travail-7EDCUV54EZAKPNLE4HRFGMUYRU/",
+    "d": "29 juillet 2026",
+    "c": "presse",
+    "l": "44,2 % pour des raisons techniques, 9,7 % pour des raisons d'opportunité."
    }
   ]
  }
