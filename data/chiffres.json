@@ -896,6 +896,18 @@
     "d": "26 janvier 2026",
     "c": "presse",
     "l": "Un autre naufrage des mêmes jours a fait 50 morts et laissé un seul survivant."
+   },
+   {
+    "id": "sahel-deplaces",
+    "v": "4,1 millions",
+    "n": 4100000,
+    "q": "personnes déplacées dans le Sahel central",
+    "p": "Juin 2026",
+    "t": "estime",
+    "s": "HCR, tendances à mi-année",
+    "u": "https://www.unhcr.org/global-trends",
+    "d": "novembre 2026",
+    "c": "corpus"
    }
   ]
  },

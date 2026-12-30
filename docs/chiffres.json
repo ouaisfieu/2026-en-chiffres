@@ -1008,6 +1008,20 @@
   "limite": "Un autre naufrage des mêmes jours a fait 50 morts et laissé un seul survivant."
  },
  {
+  "id": "sahel-deplaces",
+  "theme": "Fuir",
+  "valeur": "4,1 millions",
+  "nombre": 4100000,
+  "mesure": "personnes déplacées dans le Sahel central",
+  "periode": "Juin 2026",
+  "certitude": "Estimé",
+  "source": "HCR, tendances à mi-année",
+  "adresse": "https://www.unhcr.org/global-trends",
+  "publie": "novembre 2026",
+  "controle": "Repris des documents de départ, pas recontrôlé",
+  "limite": ""
+ },
+ {
   "id": "faim-monde",
   "theme": "Avoir faim",
   "valeur": "645 millions",
