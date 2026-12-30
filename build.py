@@ -28,12 +28,29 @@ DATE = "30 décembre 2026"
 DEPOT = "https://github.com/ouaisfieu/2026-en-chiffres"
 PAGES = [
     ("index.html", "L’année"),
+    ("mois.html", "Mois par mois"),
+    ("dossiers.html", "Dossiers"),
+    ("analyse.html", "Analyse"),
+    ("prevu.html", "Prévu, arrivé"),
+    ("ici.html", "Belgique et France"),
     ("points.html", "Un point, une personne"),
     ("ecarts.html", "Entre deux chiffres"),
-    ("analyse.html", "Analyse"),
-    ("ici.html", "Belgique et France"),
     ("chiffres.html", "Tous les chiffres"),
     ("methode.html", "Méthode"),
+]
+# Les dossiers, dans l'ordre de lecture : fichier, titre, ce qu'on y trouve.
+DOSSIERS = [
+    ("d-guerres.html", "Tuer de plus loin", "Les drones, quatre guerres peu regardées, les morts sans procès, les soldats, les ogives."),
+    ("d-exil.html", "Loin de chez soi", "Où vivent les déplacés, ce que cache le mot « retour », et les portes qui se ferment."),
+    ("d-sante.html", "Les morts ordinaires", "De quoi l’on meurt vraiment, et l’argent qui empêchait une partie de ces morts."),
+    ("d-manger.html", "Manger, boire, respirer", "Le prix d’une assiette, une eau dont on soit sûr, l’air qu’on ne choisit pas."),
+    ("d-argent.html", "Finir le mois", "Les prix, les factures, le loyer, le travail qui manque et l’argent qui ne manque pas à tous."),
+    ("d-grandir.html", "Grandir", "Survivre à cinq ans, aller à l’école ou au travail, avoir quinze ans devant un écran."),
+    ("d-ages.html", "Naître moins, vivre plus", "Combien de temps on vit, les enfants que l’on voudrait, et qui s’occupera des plus vieux."),
+    ("d-femmes.html", "Une moitié de l’humanité", "Le travail gratuit, le corps, la guerre, et les tables où l’on décide sans elles."),
+    ("d-moral.html", "Aller mal, aller mieux", "La santé mentale, le suicide, la solitude, et ce qui tient les gens."),
+    ("d-voix.html", "Dire non", "Voter, écrire, manifester, et ce que cela coûte quand un pouvoir ne le supporte pas."),
+    ("d-climat.html", "Avoir chaud ensemble", "Une planète plus chaude vue d’en bas : qui en meurt, qui la chauffe, ce qui marche."),
 ]
 CERTITUDE = {
     "compte": ("Compté", "Vérifié cas par cas. C’est un minimum : on ne compte que ce qu’on a pu voir."),
@@ -51,6 +68,8 @@ THEMES = {
     "soigner": "Tomber malade, guérir", "chaud": "Avoir chaud, avoir froid", "travailler": "Travailler",
     "posseder": "Posséder", "habiter": "Avoir un chez-soi", "parler": "Apprendre et parler",
     "tenir": "Tenir", "naitre": "Naître", "ici": "Belgique et France", "comprendre": "Comprendre",
+    "eau": "Manger, boire, respirer", "grandir": "Grandir", "ages": "Naître moins, vivre plus", "argent": "Finir le mois", "femmes": "Une moitié de l’humanité",
+    "moral": "Aller mal, aller mieux", "climat": "Avoir chaud ensemble", "mois": "Mois par mois", "prevu": "Prévu, arrivé",
 }
 
 FINE, INSEC = "\u202f", "\u00a0"
@@ -253,6 +272,42 @@ def fig_argent(legende, *lignes):
     return f'<figure><dl class="pour100 large">{"".join(out)}</dl><figcaption>{legende}</figcaption></figure>'
 
 
+def fig_echelle(unite, legende, *lignes):
+    """« Nom:id » : un point pour tant de personnes, une rangée par chiffre du registre."""
+    unite, out = int(unite), []
+    for ligne in lignes:
+        nom, ident = ligne.split(":")
+        c, points = CHIFFRES[ident], round(n(ident) / unite)
+        rects, w, h = trace([(max(points, 1), "plein")], 50, 8)
+        out.append(f'<div><dt>{nom}</dt><dd><svg viewBox="0 0 {w} {h}" width="{w * 1.5:g}" height="{h * 1.5:g}" aria-hidden="true">{rects}</svg>'
+                   f'<a class="f" href="chiffres.html#{ident}">{typo(ech(c["v"]))}{glyphe(c["t"])}</a></dd></div>')
+    return (f'<figure class="echelle"><dl class="pour100 large">{"".join(out)}</dl><figcaption>{legende}</figcaption></figure>')
+
+
+def fig_parhabitant(milliards, habitants):
+    return str(round(float(milliards) / float(habitants)))
+
+
+def fig_unsur(total, ident):
+    """Une personne sur combien, arrondi à la dizaine."""
+    return fr(int(round(int(total) / n(ident), -1)))
+
+
+def fig_dossiers():
+    return '<ol class="dossiers">' + "".join(
+        f'<li><a href="{f}">{t}</a><p>{d}</p></li>' for f, t, d in DOSSIERS) + "</ol>"
+
+
+def suite_dossier(fichier):
+    """En bas d'un dossier : le précédent, la liste, le suivant."""
+    rang = [f for f, _, _ in DOSSIERS].index(fichier)
+    avant, apres = DOSSIERS[rang - 1], DOSSIERS[(rang + 1) % len(DOSSIERS)]
+    return ('<nav class="suite" aria-label="Autres dossiers"><ul>'
+            f'<li><span>Dossier précédent</span><a href="{avant[0]}">{avant[1]}</a></li>'
+            f'<li><span>Dossier suivant</span><a href="{apres[0]}">{apres[1]}</a></li>'
+            '<li><span>Tout voir</span><a href="dossiers.html">Les onze dossiers</a></li></ul></nav>')
+
+
 # Habitants en 2025, Banque mondiale (SP.POP.TOTL) ; pour Gaza, déduit de l'OCHA (1,4 million = 65 %).
 HABITANTS = {
     "Soudan": 51_662_147, "Gaza": 2_150_000, "Liban": 5_849_421, "Belgique": 11_919_402, "Venezuela": 28_516_896,
@@ -422,8 +477,12 @@ def page(fichier, titre_menu, brut):
     meta = dict(l.split(":", 1) for l in entete.strip().splitlines())
     titre, desc = meta["titre"].strip(), meta["description"].strip()
     contenu, utilises = rendre(corps)
+    dossier = any(f == fichier for f, _, _ in DOSSIERS)
+    if dossier:
+        contenu += suite_dossier(fichier)
     menu = "".join(
-        f'<li><a href="{f}"{" aria-current=page" if f == fichier else ""}>{t}</a></li>' for f, t in PAGES)
+        f'<li><a href="{f}"{" aria-current=page" if f == fichier else " aria-current=true" if dossier and f == "dossiers.html" else ""}>{t}</a></li>'
+        for f, t in PAGES)
     complet = titre if fichier == "index.html" else f"{titre} · {NOM}"
     script = '<script src="filtre.js" defer></script>' if fichier == "chiffres.html" else ""
     return f"""<!DOCTYPE html>
@@ -446,7 +505,7 @@ def page(fichier, titre_menu, brut):
 <link rel="stylesheet" href="style.css">
 {script}
 </head>
-<body class="p-{fichier[:-5]}">
+<body class="p-{fichier[:-5]}{" dossier" if dossier else ""}">
 <a class="saut" href="#contenu">Aller au contenu</a>
 {DEFS}
 <header class="tete"><a class="nom" href="index.html">{NOM}</a>
@@ -470,7 +529,8 @@ def main():
     shutil.copytree(SRC / "static", SORTIE)
     (SORTIE / ".nojekyll").write_text("")
     cites = set()
-    for fichier, menu in PAGES:
+    pages = PAGES + [(f, t) for f, t, _ in DOSSIERS]
+    for fichier, menu in pages:
         TOTAL_POINTS.clear()
         rendu, utilises = page(fichier, menu, (SRC / "pages" / fichier).read_text("utf-8"))
         cites |= utilises
@@ -486,7 +546,7 @@ def main():
         w.writeheader()
         w.writerows(public)
     muets = sorted(set(CHIFFRES) - cites)
-    print(f"{len(PAGES)} pages, {len(CHIFFRES)} chiffres. Seulement au registre : {', '.join(muets) or 'aucun'}")
+    print(f"{len(pages)} pages, {len(CHIFFRES)} chiffres. Seulement au registre : {', '.join(muets) or 'aucun'}")
 
 
 if __name__ == "__main__":

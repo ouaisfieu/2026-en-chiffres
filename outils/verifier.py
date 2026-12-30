@@ -66,6 +66,8 @@ for f in sorted(DOCS.glob("*.html")):
     p.feed(f.read_text("utf-8"))
     if re.search(r"\{\{|\}\}|<bloc>|<lecture>|<sommaire/>", f.read_text("utf-8")):
         fautes.append(f"{f.name} : macro non remplacée")
+    for motif in sorted(set(re.findall(r"url\(#([\w-]+)\)", f.read_text("utf-8"))) - set(p.ids)):
+        fautes.append(f"{f.name} : dessin sans motif {motif}")
 
 externes = set()
 for p in pages.values():
