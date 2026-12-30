@@ -93,6 +93,7 @@ cite{font-style:normal;font-size:.9375rem;color:var(--encre2)}
 .sommaire ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.1rem 1.4rem}
 .sommaire a{display:inline-block;padding-block:.3rem}
 .renvoi{margin-top:1.6rem;font-weight:650}
+.renvoi a+a{display:block;width:fit-content;margin-top:.5rem}
 .aide{border:1px solid var(--tampon);border-radius:4px;padding:.8rem 1rem;font-size:1rem;margin-block:.4rem 1.2rem}
 .aide a{font-weight:650;white-space:nowrap}
 
@@ -143,6 +144,21 @@ figcaption{font-size:.9375rem;line-height:1.45;color:var(--encre2);margin-top:.7
 .puce.accent{background:var(--tampon)}
 .puce.creux{background:none;border:1.5px solid var(--encre2)}
 
+/* Les dossiers : une liste, puis de l'un à l'autre */
+.dossiers{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--filet)}
+.dossiers li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:.3rem 2rem;align-items:baseline;border-top:1px solid var(--filet);padding:1.15rem 0}
+.dossiers a{font-family:var(--titre);font-weight:620;font-size:clamp(1.35rem,2.6vw,1.65rem);line-height:1.2;text-wrap:balance}
+.dossiers p{margin:0}
+.suite{margin-top:clamp(3.5rem,8vw,5.5rem);border-top:1px solid var(--filet);padding-top:1.2rem}
+.suite ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:1rem 3rem}
+.suite span{display:block;font-size:.9375rem;color:var(--encre2)}
+.suite a{font-weight:650}
+.dossier h1{max-width:14ch}
+.echelle{margin-block:1.8rem 2.2rem}
+.echelle dd a{color:var(--encre);font-size:1rem}
+.echelle dd .g{display:inline;width:.62em;height:.62em;margin:0 0 0 .22em}
+.mois+.mois{margin-top:clamp(2.2rem,5vw,3.2rem)}
+
 /* Tableaux */
 table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.45;margin-bottom:3rem}
 caption{text-align:left;font-family:var(--titre);font-weight:620;font-size:1.5rem;padding-bottom:.6rem}
@@ -160,6 +176,9 @@ tbody th{font-weight:650;font-size:1.0625rem}
 .simple{margin:3rem 0 0;font-variant-numeric:tabular-nums}
 .simple td,.simple thead th:not(:first-child){text-align:right}
 .simple td:last-child,.simple th:last-child{padding-right:0}
+.mots td:nth-child(2),.mots thead th:nth-child(2){text-align:left}
+.texte .dedans{margin:1.2rem 0 1.6rem;max-width:26rem}
+.table:has(+.bloc){margin-bottom:2.75rem}
 .filtre{display:flex;flex-wrap:wrap;gap:.6rem .8rem;align-items:center;margin:1.5rem 0 2.5rem;font-size:1rem}
 .filtre input,.filtre select{font:inherit;color:inherit;background:var(--papier);border:1px solid var(--encre2);border-radius:4px;padding:.45rem .6rem;min-height:2.75rem;max-width:100%}
 .filtre select{margin-right:.5rem}
@@ -196,13 +215,16 @@ tbody th{font-weight:650;font-size:1.0625rem}
   .habitants td:nth-child(3),.habitants thead th:nth-child(3){display:none}
   .suivi table,.suivi,.suivi tbody,.suivi tr,.suivi th,.suivi td{display:block;width:auto!important}
   .suivi thead{display:none}
+  .dossiers li{grid-template-columns:1fr}
+  .prevu td:nth-child(2)::before{content:"Prévu : ";color:var(--encre2)}
+  .prevu td:nth-child(3)::before{content:"Arrivé : ";color:var(--encre2)}
   .suivi tr{border-top:1px solid var(--filet);padding:.8rem 0}
   .suivi th,.suivi td{border:0;padding:0 0 .3rem}
 }
 @media print{
   :root{--papier:#fff;--encre:#000;--encre2:#333;--tampon:#5c2a91;--filet:#999}
   body{font-size:10.5pt}
-  .tete nav,.filtre,.renvoi{display:none}
+  .tete nav,.suite,.filtre,.renvoi{display:none}
   section,.bloc{break-inside:auto}
   h2,h3{break-after:avoid}
 }

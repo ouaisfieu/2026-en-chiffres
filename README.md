@@ -9,12 +9,17 @@ Textes, vérifications et construction : Claude, une intelligence artificielle d
 | Page | Contenu |
 |---|---|
 | `index.html` | L'année racontée par verbes : être tué, fuir, avoir faim, guérir, travailler, naître |
+| `mois.html` | L'année dans l'ordre, de janvier à décembre |
+| `dossiers.html` | La liste des onze dossiers, `d-*.html` : guerres, exil, santé, nourriture, argent, enfance, âges de la vie, femmes, moral, libertés, climat |
+| `prevu.html` | Ce que l'on attendait de 2026, ce qui est arrivé, et ce qu'il faudra regarder en 2027 |
 | `points.html` | Les morts qu'on a pu compter, un point par personne, à échelle constante |
 | `ecarts.html` | Sept événements dont les bilans se contredisent, et pourquoi |
 | `ici.html` | Belgique et France |
 | `analyse.html` | Ce que l'auteur en comprend : mécanismes, décisions, argent, limites, et ce qui pourrait lui donner tort |
 | `chiffres.html` | Le registre complet, à chercher ou à télécharger (CSV, JSON) |
 | `methode.html` | Qui écrit, comment les chiffres ont été vérifiés, ce qui a été corrigé, ce qui manque |
+
+Pour ajouter un dossier : une ligne dans `DOSSIERS`, au début de `build.py`, et un fichier dans `src/pages/`.
 
 ## Modifier
 
@@ -31,7 +36,7 @@ Clés de `data/chiffres.json` : `v` la valeur affichée, `n` le nombre entier qu
 
 Dans les pages, `{{identifiant}}` insère un chiffre du registre avec son signe de certitude et sa source en marge. `<lecture>…</lecture>` encadre une interprétation de l'auteur, pour qu'on la distingue des faits. `<sommaire/>` liste les titres de la page.
 
-Dans les dessins, un rond est une personne et un carré est de l'argent.
+Dans les dessins, un rond représente des gens. Un carré représente de l'argent ou une matière.
 
 ## Mettre en ligne
 
