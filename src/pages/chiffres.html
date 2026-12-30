@@ -1,0 +1,17 @@
+titre: Tous les chiffres
+description: Le registre complet : chaque chiffre du site avec ce qu'il mesure, sa période, sa source, sa date, son degré de certitude et ses limites.
+---
+<header class="ouverture">
+<h1>Tous les chiffres</h1>
+<p class="chapeau">Le registre du site : {{!nombre}} chiffres, avec ce qu'ils mesurent, leur source, leur date, leur degré de certitude et leurs limites.</p>
+</header>
+<bloc>
+{{!legende}}
+<p>À télécharger : <a href="chiffres.csv" download>tableur (CSV)</a> ou <a href="chiffres.json" download>données (JSON)</a>.</p>
+</bloc>
+<div class="filtre" hidden>
+<label for="mot">Chercher un mot</label> <input id="mot" type="search" autocomplete="off">
+<label for="cert">Certitude</label> <select id="cert"><option value="">Toutes</option><option value="compte">Compté</option><option value="declare">Déclaré</option><option value="estime">Estimé</option><option value="modele">Projeté</option></select>
+<p id="reste" role="status"></p>
+</div>
+<div class="registre">{{!registre}}</div>

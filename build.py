@@ -1,0 +1,419 @@
+#!/usr/bin/env python3
+"""Construit le site dans docs/ à partir de data/ et src/.
+
+Aucune dépendance : la bibliothèque standard de Python suffit.
+    python3 build.py
+
+Dans les pages (src/pages/*.html) :
+    {{id}}            la valeur du chiffre, liée à sa fiche ; sa note va en marge
+    {{id|texte}}      même chose, avec un autre texte que la valeur
+    {{!nom args}}     une figure ou un calcul (fonctions FIGURES plus bas)
+    <bloc>…</bloc>    un passage : le texte, et en marge les notes des chiffres cités
+"""
+import csv
+import html
+import json
+import re
+import shutil
+import sys
+from pathlib import Path
+
+RACINE = Path(__file__).resolve().parent
+SRC, SORTIE = RACINE / "src", RACINE / "docs"
+
+NOM = "2026, compté en personnes"
+DATE = "30 décembre 2026"
+PAGES = [
+    ("index.html", "L’année"),
+    ("points.html", "Un point, une personne"),
+    ("ecarts.html", "Entre deux chiffres"),
+    ("ici.html", "Belgique et France"),
+    ("chiffres.html", "Tous les chiffres"),
+    ("methode.html", "Méthode"),
+]
+CERTITUDE = {
+    "compte": ("Compté", "Vérifié cas par cas. C’est un minimum : on ne compte que ce qu’on a pu voir."),
+    "declare": ("Déclaré", "Annoncé par une administration ou par une partie au conflit, d’après ses propres registres."),
+    "estime": ("Estimé", "Déduit d’une enquête, d’un échantillon ou d’un écart à la normale. Il y a une marge d’erreur."),
+    "modele": ("Projeté", "Calculé d’avance par un modèle. Personne n’a encore été compté."),
+}
+CONTROLE = {
+    "source": "Lu à la source",
+    "presse": "Lu dans un article qui cite la source",
+    "corpus": "Repris des documents de départ, pas recontrôlé",
+}
+THEMES = {
+    "disparus": "Disparaître", "tuer": "Être tué", "fuir": "Fuir", "faim": "Avoir faim",
+    "soigner": "Tomber malade, guérir", "chaud": "Avoir chaud, avoir froid", "travailler": "Travailler",
+    "posseder": "Posséder", "habiter": "Avoir un chez-soi", "parler": "Apprendre et parler",
+    "tenir": "Tenir", "naitre": "Naître", "ici": "Belgique et France",
+}
+
+FINE, INSEC = "\u202f", "\u00a0"
+MOIS = "janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre"
+
+
+def typo(texte):
+    """Espaces insécables et apostrophes françaises, sans toucher aux balises."""
+    morceaux = re.split(r"(<[^>]+>)", texte)
+    for i, m in enumerate(morceaux):
+        if m.startswith("<"):
+            continue
+        m = m.replace("'", "’")
+        m = re.sub(r"(?<=\d) (?=\d{3}(?!\d))", INSEC, m)
+        m = re.sub(r"(?<=\d) (?=(?:%s)\b)" % MOIS, INSEC, m)
+        m = re.sub(r" (?=[;!?])", FINE, m)
+        m = re.sub(r" (?=[:%€])", INSEC, m)
+        m = m.replace("« ", "«" + INSEC).replace(" »", INSEC + "»")
+        m = re.sub(r"(?<=\d) (?=(millions?|milliards?|ans|points|pays|dollars|°C|personnes|euros)\b)", INSEC, m)
+        morceaux[i] = m
+    return "".join(morceaux)
+
+
+def ech(texte):
+    return html.escape(texte, quote=True)
+
+
+def charger():
+    chiffres, themes = {}, []
+    for groupe in json.loads((RACINE / "data/chiffres.json").read_text("utf-8")):
+        themes.append((groupe["theme"], [c["id"] for c in groupe["chiffres"]]))
+        for c in groupe["chiffres"]:
+            for cle in "id v q p t s u d c".split():
+                if not c.get(cle):
+                    sys.exit(f"Chiffre incomplet : {c.get('id')} ({cle})")
+            if c["id"] in chiffres:
+                sys.exit(f"Chiffre en double : {c['id']}")
+            if c["t"] not in CERTITUDE or c["c"] not in CONTROLE:
+                sys.exit(f"Certitude ou contrôle inconnu : {c['id']}")
+            chiffres[c["id"]] = c
+    return chiffres, themes
+
+
+CHIFFRES, GROUPES = charger()
+
+
+def n(ident):
+    """Le nombre entier d'un chiffre du registre."""
+    return CHIFFRES[ident]["n"]
+
+
+def fr(nombre):
+    return f"{nombre:,}".replace(",", INSEC)
+
+
+def glyphe(t, cache=True):
+    attr = 'aria-hidden="true"' if cache else f'role="img" aria-label="{CERTITUDE[t][0]}, voir la fiche"'
+    return f'<svg class="g" viewBox="0 0 12 12" {attr}><use href="#g-{t}"/></svg>'
+
+
+# ---------------------------------------------------------------- champs de points
+
+def trace(segments, cols, pas):
+    """Des rectangles à motif : exactement un point par personne, sans JavaScript."""
+    rects, pos = [], 0
+    for quantite, style in segments:
+        reste = quantite
+        while reste > 0:
+            col, ligne = pos % cols, pos // cols
+            if col or reste < cols:
+                k, h = min(cols - col, reste), 1
+            else:
+                h = reste // cols
+                k = cols
+            rects.append(
+                f'<rect x="{col*pas}" y="{ligne*pas}" width="{k*pas}" height="{h*pas}" fill="url(#p-{style}-{pas})"/>'
+            )
+            pos += k * h
+            reste -= k * h
+    lignes = -(-pos // cols)
+    return "".join(rects), cols * pas, max(lignes, 1) * pas
+
+
+def svgs(segments, grand=(120, 8), petit=(60, 6)):
+    """Le même champ en deux largeurs ; la feuille de style montre celle qui convient à l'écran."""
+    sorties = []
+    for variante, (cols, pas) in (("grand", grand), ("petit", petit)):
+        rects, w, h = trace(segments, cols, pas)
+        sorties.append(f'<svg class="{variante}" viewBox="0 0 {w} {h}" width="{w}" height="{h}" aria-hidden="true">{rects}</svg>')
+    return "".join(sorties)
+
+
+def champ(segments, label, classe=""):
+    return f'<div class="champ {classe}" role="img" aria-label="{ech(typo(label))}">{svgs(segments)}</div>'
+
+
+def motifs():
+    out = []
+    for pas, r, trait in ((8, 2.6, 1), (6, 1.95, .8)):
+        c = pas / 2
+        for style in ("plein", "accent"):
+            out.append(f'<pattern id="p-{style}-{pas}" width="{pas}" height="{pas}" patternUnits="userSpaceOnUse">'
+                       f'<circle class="pt-{style}" cx="{c}" cy="{c}" r="{r}"/></pattern>')
+        out.append(f'<pattern id="p-creux-{pas}" width="{pas}" height="{pas}" patternUnits="userSpaceOnUse">'
+                   f'<circle class="pt-creux" cx="{c}" cy="{c}" r="{r - trait/2 + .1:.2f}" stroke-width="{trait}"/></pattern>')
+    return "".join(out)
+
+
+DEFS = f"""<svg class="defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+<symbol id="g-compte" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="currentColor"/></symbol>
+<symbol id="g-declare" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.4" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6 1.6a4.4 4.4 0 0 0 0 8.8z" fill="currentColor"/></symbol>
+<symbol id="g-estime" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.4" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="6" cy="6" r="1.6" fill="currentColor"/></symbol>
+<symbol id="g-modele" viewBox="0 0 12 12"><circle cx="6" cy="6" r="4.4" fill="none" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2.3 2.3"/></symbol>
+{motifs()}</defs></svg>"""
+
+
+def fig(corps, legende, classe=""):
+    return f'<figure class="{classe}">{corps}<figcaption>{legende}</figcaption></figure>'
+
+
+def fig_nepal():
+    """Les disparus en creux, puis les mêmes points pleins par-dessus : la déclaration du 3 décembre."""
+    total = n("nepal-declares")
+    corps = (f'<div class="champ" role="img" aria-label="{fr(total)} points, un par personne déclarée morte.">'
+             f'<div class="disparus">{svgs([(total, "creux")])}</div><div class="declares">{svgs([(total, "plein")])}</div></div>')
+    return fig(corps, f"Chaque point est une des {fr(total)} personnes déclarées mortes le 3 décembre. "
+                      f"Il y en a exactement {fr(total)}.", "plein-cadre nepal")
+
+
+def fig_rang(combien, sur, legende):
+    """« k sur n » : une rangée de n ronds, dont k pleins."""
+    k, total = int(combien), int(sur)
+    cols = 35 if total > 20 else total
+    pas = 16 if total > 20 else 28
+    ronds = []
+    for i in range(total):
+        x, y = (i % cols + .5) * pas, (i // cols + .5) * pas
+        cl = "pt-plein" if i < k else "pt-creux"
+        ronds.append(f'<circle class="{cl}" cx="{x:g}" cy="{y:g}" r="{pas*.34:.1f}" stroke-width="1.4"/>')
+    w, h = cols * pas, -(-total // cols) * pas
+    return (f'<figure class="rang{" serre" if total > 20 else ""}"><svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
+            f'aria-label="{k} sur {total}">{"".join(ronds)}</svg><figcaption>{legende}</figcaption></figure>')
+
+
+def seg(spec):
+    """« nepal-avant:plein+nepal-declares:accent » ou « 3890:creux »"""
+    res = []
+    for part in spec.split("+"):
+        cle, style = part.split(":")
+        res.append((int(cle) if cle.isdigit() else n(cle), style))
+    return res
+
+
+def fig_pour100(*lignes):
+    """Pour 100 décès attendus : 100 points pleins, et ceux qui s'y sont ajoutés."""
+    out = []
+    for ligne in lignes:
+        nom, plus = ligne.split(":")
+        rects, w, h = trace([(100, "plein"), (int(plus), "accent")], 50, 8)
+        out.append(f'<div><dt>{nom}</dt><dd><svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
+                   f'aria-label="100 décès attendus, {plus} de plus">{rects}</svg><span>{plus} de plus</span></dd></div>')
+    return f'<figure><dl class="pour100">{"".join(out)}</dl><figcaption>Pour 100 décès attendus, ceux qui se sont ajoutés, en violet. Première vague, du 18 juin au 3 juillet.</figcaption></figure>'
+
+
+TOTAL_POINTS = []
+
+
+def fig_champ(spec, legende):
+    s = seg(spec)
+    TOTAL_POINTS.append(sum(q for q, _ in s))
+    return fig(champ(s, f"{fr(sum(q for q, _ in s))} points. " + re.sub(r"<[^>]+>|\{\{.*?\}\}", "", legende)), legende, "plein-cadre")
+
+
+def fig_ecart(spec, unite=50):
+    """Un point pour cinquante personnes ; les parts se suivent dans un même champ."""
+    s = [(round(q / unite), style) for q, style in seg(spec)]
+    detail = ", ".join(fr(q) for q, _ in seg(spec))
+    return champ(s, f"Un point pour {unite} personnes. Parts successives : {detail}.", "ecart")
+
+
+def fig_soustraction(a, b):
+    return fr(n(a) - n(b))
+
+
+def fig_total():
+    return fr(sum(TOTAL_POINTS))
+
+
+def fig_longueur():
+    """Hauteur totale des champs de points.html sur grand écran, en mètres (1 px = 1/96 pouce)."""
+    lignes = sum(-(-t // 120) for t in TOTAL_POINTS)
+    return f"{lignes * 8 * 0.0254 / 96:.1f}".replace(".", ",")
+
+
+def fig_kilometres():
+    return f"{132_000_000 / 120 * 8 * 0.0254 / 96 / 1000:.1f}".replace(".", ",")
+
+
+def fig_legende():
+    lignes = "".join(
+        f"<div><dt>{glyphe(t)} {nom}</dt><dd>{sens}</dd></div>" for t, (nom, sens) in CERTITUDE.items())
+    return f'<dl class="legende">{lignes}</dl>'
+
+
+def fig_annees():
+    """Fortune des milliardaires rapportée aux personnes sous 3 dollars par jour."""
+    return str(int(19_700e9 / 811e6 / (3 * 365.25)))
+
+
+def fig_compter(cle, valeur):
+    return str(sum(1 for c in CHIFFRES.values() if c[cle] == valeur))
+
+
+def fig_nombre():
+    return str(len(CHIFFRES))
+
+
+def fig_registre():
+    out = []
+    for theme, ids in GROUPES:
+        lignes = []
+        for i in ids:
+            c = CHIFFRES[i]
+            limite = f'<p class="limite">{typo(ech(c["l"]))}</p>' if c.get("l") else ""
+            lignes.append(
+                f'<tr id="{i}" data-t="{c["t"]}"><th scope="row">{typo(ech(c["v"]))}</th>'
+                f'<td data-c="Mesure">{typo(ech(c["q"]))}{limite}</td>'
+                f'<td data-c="Période">{typo(ech(c["p"]))}</td>'
+                f'<td data-c="Certitude"><span class="cert">{glyphe(c["t"])} {CERTITUDE[c["t"]][0]}</span></td>'
+                f'<td data-c="Source"><a href="{ech(c["u"])}" rel="noopener">{typo(ech(c["s"]))}</a>, {typo(ech(c["d"]))}'
+                f'<span class="controle">{CONTROLE[c["c"]]}</span></td></tr>')
+        out.append(
+            f'<table><caption>{THEMES[theme]}</caption><thead><tr><th scope="col">Chiffre</th><th scope="col">Ce qu’il mesure</th>'
+            f'<th scope="col">Période</th><th scope="col">Certitude</th><th scope="col">Source</th></tr></thead>'
+            f'<tbody>{"".join(lignes)}</tbody></table>')
+    return "".join(out)
+
+
+FIGURES = {k[4:]: v for k, v in globals().items() if k.startswith("fig_")}
+
+
+# ---------------------------------------------------------------- pages
+
+def notes_de_marge(idents):
+    """Une ligne par source : les chiffres qui en viennent sont regroupés."""
+    groupes = {}
+    for i in idents:
+        c = CHIFFRES[i]
+        groupes.setdefault((c["t"], c["s"], c["u"], c["d"]), []).append(c["v"])
+    return "".join(
+        f'<li><b>{" · ".join(typo(ech(v)) for v in valeurs)}</b> <span class="cert">{glyphe(t)} {CERTITUDE[t][0]}</span> '
+        f'<a href="{ech(u)}" rel="noopener">{typo(ech(s))}</a>, {typo(ech(d))}</li>'
+        for (t, s, u, d), valeurs in groupes.items())
+
+
+def rendre(source):
+    """Remplace les macros ; chaque chiffre reçoit sa note dans la marge du passage où il paraît d'abord."""
+    vus, utilises = set(), set()
+
+    def citer(ident, notes):
+        if ident not in CHIFFRES:
+            sys.exit(f"Chiffre inconnu dans une page : {ident}")
+        utilises.add(ident)
+        if notes is not None and ident not in vus:
+            vus.add(ident)
+            notes.append(ident)
+        return CHIFFRES[ident]
+
+    def macro(m, notes=None):
+        contenu = m.group(1).strip()
+        if contenu.startswith("!"):
+            nom, *args = [a.strip() for a in contenu[1:].split("|")]
+            if nom != "rang":
+                return FIGURES[nom](*args)
+            k, total, ident, legende = args
+            c = citer(ident, notes)
+            lien = f'<a class="f" href="chiffres.html#{ident}">{glyphe(c["t"], cache=False)}</a>'
+            return fig_rang(k, total, f"{legende} {lien}")
+        ident, _, texte = contenu.partition("|")
+        c = citer(ident, notes)
+        debut, espace, fin = typo(texte or ech(c["v"])).rpartition(" ")  # le signe reste collé au dernier mot
+        return (f'<a class="f" href="chiffres.html#{ident}">{debut}{espace}<span class="u">{fin}'
+                f'{glyphe(c["t"])}</span><span class="vh"> ({CERTITUDE[c["t"]][0].lower()})</span></a>')
+
+    def bloc(m):
+        notes = []
+        corps = re.sub(r"\{\{(.+?)\}\}", lambda x: macro(x, notes), m.group(1), flags=re.S)
+        marge = (f'<div class="marge" role="note" aria-label="Sources de ce passage"><ul>{notes_de_marge(notes)}</ul></div>'
+                 if notes else "")
+        return f'<div class="bloc"><div class="texte">{corps}</div>{marge}</div>'
+
+    source = re.sub(r"\{\{(!champ.+?)\}\}", macro, source)  # d'abord : le total des points en dépend
+    source = re.sub(r"<bloc>(.*?)</bloc>", bloc, source, flags=re.S)
+    source = re.sub(r"\{\{(.+?)\}\}", macro, source, flags=re.S)
+    return typo(source), utilises
+
+
+def page(fichier, titre_menu, brut):
+    entete, corps = brut.split("---\n", 1)
+    meta = dict(l.split(":", 1) for l in entete.strip().splitlines())
+    titre, desc = meta["titre"].strip(), meta["description"].strip()
+    contenu, utilises = rendre(corps)
+    menu = "".join(
+        f'<li><a href="{f}"{" aria-current=page" if f == fichier else ""}>{t}</a></li>' for f, t in PAGES)
+    complet = titre if fichier == "index.html" else f"{titre} · {NOM}"
+    script = '<script src="filtre.js" defer></script>' if fichier == "chiffres.html" else ""
+    return f"""<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>{ech(typo(complet))}</title>
+<meta name="description" content="{ech(typo(desc))}">
+<meta name="author" content="Claude">
+<meta property="og:title" content="{ech(typo(titre))}">
+<meta property="og:description" content="{ech(typo(desc))}">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="fr_FR">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="polices/besley-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+{script}
+</head>
+<body class="p-{fichier[:-5]}">
+<a class="saut" href="#contenu">Aller au contenu</a>
+{DEFS}
+<header class="tete"><a class="nom" href="index.html">{NOM}</a>
+<nav aria-label="Pages du site"><ul>{menu}</ul></nav></header>
+<main id="contenu">
+{contenu}
+</main>
+<footer class="pied"><div class="bloc"><div class="texte">
+<p>Écrit par <a href="methode.html#qui">Claude</a>, une intelligence artificielle, et arrêté le {DATE.replace(" ", INSEC)}. Beaucoup de ces bilans seront révisés en 2027.</p>
+<p>Ce site ne dépose aucun cookie, ne mesure pas les visites et ne charge rien depuis un autre serveur. <a href="chiffres.html">Tous les chiffres</a> se téléchargent.</p>
+</div></div></footer>
+</body>
+</html>
+""", utilises
+
+
+def main():
+    if SORTIE.exists():
+        shutil.rmtree(SORTIE)
+    shutil.copytree(SRC / "static", SORTIE)
+    (SORTIE / ".nojekyll").write_text("")
+    cites = set()
+    for fichier, menu in PAGES:
+        TOTAL_POINTS.clear()
+        rendu, utilises = page(fichier, menu, (SRC / "pages" / fichier).read_text("utf-8"))
+        cites |= utilises
+        (SORTIE / fichier).write_text(rendu, "utf-8")
+    public = [{
+        "id": c["id"], "theme": THEMES[t], "valeur": c["v"], "nombre": c.get("n"), "mesure": c["q"], "periode": c["p"],
+        "certitude": CERTITUDE[c["t"]][0], "source": c["s"], "adresse": c["u"], "publie": c["d"],
+        "controle": CONTROLE[c["c"]], "limite": c.get("l", ""),
+    } for t, ids in GROUPES for c in (CHIFFRES[i] for i in ids)]
+    (SORTIE / "chiffres.json").write_text(json.dumps(public, ensure_ascii=False, indent=1), "utf-8")
+    with open(SORTIE / "chiffres.csv", "w", newline="", encoding="utf-8-sig") as f:
+        w = csv.DictWriter(f, public[0].keys(), delimiter=";")
+        w.writeheader()
+        w.writerows(public)
+    muets = sorted(set(CHIFFRES) - cites)
+    print(f"{len(PAGES)} pages, {len(CHIFFRES)} chiffres. Seulement au registre : {', '.join(muets) or 'aucun'}")
+
+
+if __name__ == "__main__":
+    main()
