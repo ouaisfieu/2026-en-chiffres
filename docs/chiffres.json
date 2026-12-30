@@ -2044,6 +2044,20 @@
   "limite": ""
  },
  {
+  "id": "bidonvilles",
+  "theme": "Avoir un chez-soi",
+  "valeur": "1,16 milliard",
+  "nombre": 1160000000,
+  "mesure": "personnes vivent dans un bidonville ou un quartier informel, près d'un citadin sur quatre",
+  "periode": "Bilan 2026",
+  "certitude": "Estimé",
+  "source": "ONU, rapport 2026 sur les objectifs de développement durable",
+  "adresse": "https://unstats.un.org/sdgs/files/report/2026/SDG_Report_2026_Press_Release_EN.pdf",
+  "publie": "7 juillet 2026",
+  "controle": "Lu à la source",
+  "limite": ""
+ },
+ {
   "id": "ecole",
   "theme": "Apprendre et parler",
   "valeur": "273 millions",
@@ -2896,6 +2910,20 @@
   "publie": "8 décembre 2026",
   "controle": "Lu dans un article qui cite la source",
   "limite": ""
+ },
+ {
+  "id": "promesse-2030",
+  "theme": "Comprendre",
+  "valeur": "36 %",
+  "nombre": 36,
+  "mesure": "des cibles mondiales que l'on sait mesurer sont atteintes ou progressent modérément",
+  "periode": "Bilan 2026, pour 2030",
+  "certitude": "Estimé",
+  "source": "ONU, rapport 2026 sur les objectifs de développement durable",
+  "adresse": "https://unstats.un.org/sdgs/files/report/2026/SDG_Report_2026_Press_Release_EN.pdf",
+  "publie": "7 juillet 2026",
+  "controle": "Lu à la source",
+  "limite": "139 cibles sur 169. 49 % avancent trop lentement ou stagnent, 15 % ont reculé depuis 2015."
  },
  {
   "id": "mental",

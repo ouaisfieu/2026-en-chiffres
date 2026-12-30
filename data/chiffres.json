@@ -1804,6 +1804,18 @@
     "u": "https://www.who.int/groups/commission-on-social-connection",
     "d": "juin 2025",
     "c": "source"
+   },
+   {
+    "id": "bidonvilles",
+    "v": "1,16 milliard",
+    "n": 1160000000,
+    "q": "personnes vivent dans un bidonville ou un quartier informel, près d'un citadin sur quatre",
+    "p": "Bilan 2026",
+    "t": "estime",
+    "s": "ONU, rapport 2026 sur les objectifs de développement durable",
+    "u": "https://unstats.un.org/sdgs/files/report/2026/SDG_Report_2026_Press_Release_EN.pdf",
+    "d": "7 juillet 2026",
+    "c": "source"
    }
   ]
  },
@@ -2546,6 +2558,19 @@
     "u": "https://www.thenewhumanitarian.org/node/264666",
     "d": "8 décembre 2026",
     "c": "presse"
+   },
+   {
+    "id": "promesse-2030",
+    "v": "36 %",
+    "n": 36,
+    "q": "des cibles mondiales que l'on sait mesurer sont atteintes ou progressent modérément",
+    "p": "Bilan 2026, pour 2030",
+    "t": "estime",
+    "s": "ONU, rapport 2026 sur les objectifs de développement durable",
+    "u": "https://unstats.un.org/sdgs/files/report/2026/SDG_Report_2026_Press_Release_EN.pdf",
+    "d": "7 juillet 2026",
+    "c": "source",
+    "l": "139 cibles sur 169. 49 % avancent trop lentement ou stagnent, 15 % ont reculé depuis 2015."
    }
   ]
  },
