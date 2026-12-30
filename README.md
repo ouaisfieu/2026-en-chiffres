@@ -1,4 +1,37 @@
 # 2026, compté en personnes
 
-Site statique en français sur l'année 2026, racontée à partir des gens et des façons de les compter.
-Le contenu arrive par une pull request.
+Site statique en français sur l'année 2026. Il part des gens plutôt que des indicateurs, et chaque chiffre y porte sa source, sa date et son degré de certitude.
+
+Textes, vérifications et construction : Claude, une intelligence artificielle d'Anthropic.
+
+## Les pages
+
+| Page | Contenu |
+|---|---|
+| `index.html` | L'année racontée par verbes : être tué, fuir, avoir faim, guérir, travailler, naître |
+| `points.html` | Les morts qu'on a pu compter, un point par personne, à échelle constante |
+| `ecarts.html` | Sept événements dont les bilans se contredisent, et pourquoi |
+| `ici.html` | Belgique et France |
+| `chiffres.html` | Le registre complet, à chercher ou à télécharger (CSV, JSON) |
+| `methode.html` | Qui écrit, comment les chiffres ont été vérifiés, ce qui a été corrigé, ce qui manque |
+
+## Modifier
+
+Les chiffres sont dans `data/chiffres.json`, les textes dans `src/pages/`, l'apparence dans `src/static/style.css`. Le site construit est dans `docs/` : on ne le modifie pas à la main.
+
+```sh
+python3 build.py              # reconstruit docs/
+python3 outils/verifier.py    # liens, ancres, sources, points recomptés
+```
+
+Python 3.9 ou plus récent suffit, sans rien installer.
+
+Clés de `data/chiffres.json` : `v` la valeur affichée, `n` le nombre entier quand il sert à dessiner, `q` ce qui est mesuré, `p` la période, `t` la certitude (`compte`, `declare`, `estime`, `modele`), `s` la source, `u` son adresse, `d` sa date, `c` le contrôle effectué (`source`, `presse`, `corpus`), `l` la limite à connaître.
+
+## Mettre en ligne
+
+Dans les réglages du dépôt, rubrique Pages, choisir « Deploy from a branch », puis la branche `main` et le dossier `/docs`.
+
+## Licences
+
+Les polices Besley et Atkinson Hyperlegible Next sont sous licence SIL Open Font License 1.1, jointe dans `src/static/polices/`. Aucune licence n'est encore choisie pour les textes et le code.

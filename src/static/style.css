@@ -1,0 +1,181 @@
+/* Un registre : la marge à gauche porte les mentions, le texte est à droite du filet. */
+
+@font-face{font-family:Besley;src:url(polices/besley-latin-ext-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-17F,U+1E80-1E89,U+1E9E,U+1EF2-1EF3}
+@font-face{font-family:Besley;src:url(polices/besley-latin-wght-normal.woff2) format("woff2");font-weight:400 900;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2013-2014,U+2018-201A,U+201C-201E,U+2026,U+20AC}
+@font-face{font-family:Atkinson;src:url(polices/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+100-130,U+132-151,U+154-17F,U+1E80-1E89,U+1E9E,U+1EF2-1EF3}
+@font-face{font-family:Atkinson;src:url(polices/atkinson-hyperlegible-next-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2013-2014,U+2018-201A,U+201C-201E,U+2026,U+20AC}
+@font-face{font-family:Atkinson;src:url(polices/atkinson-hyperlegible-next-latin-wght-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap;unicode-range:U+0-FF,U+131,U+152-153,U+2013-2014,U+2018-201A,U+201C-201E,U+2026,U+20AC}
+
+:root{
+  color-scheme:light dark;
+  --papier:#eff3ee; --creme:#e3eae3; --encre:#16233b; --encre2:#47566d; --filet:#b9c8bf; --tampon:#5c2a91;
+  --page:60rem; --marge:14.5rem; --bord:clamp(1.15rem,4vw,2.5rem);
+  --titre:Besley,Georgia,serif; --corps:Atkinson,Verdana,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--papier:#111a2a;--creme:#1b263a;--encre:#e7ecf3;--encre2:#abb7c9;--filet:#3a4963;--tampon:#c3a6ef}
+}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:1.5rem}
+body{margin:0;background:var(--papier);color:var(--encre);font:400 1.125rem/1.6 var(--corps)}
+a{color:inherit;text-decoration-color:var(--tampon);text-decoration-thickness:1px;text-underline-offset:.2em}
+a:hover{color:var(--tampon);text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--tampon);outline-offset:3px;border-radius:2px}
+b{font-weight:650}
+.vh,.saut:not(:focus){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saut:focus{position:absolute;z-index:2;left:1rem;top:1rem;padding:.6rem 1rem;background:var(--encre);color:var(--papier)}
+.defs{position:absolute}
+
+/* Tête et pied */
+.tete,main,.pied{max-width:calc(var(--page) + 2*var(--bord));margin-inline:auto;padding-inline:var(--bord)}
+.tete{display:flex;flex-wrap:wrap;gap:.5rem 2rem;align-items:baseline;justify-content:space-between;padding-block:1.4rem .9rem;font-size:1rem}
+.nom{font-family:var(--titre);font-weight:600;text-decoration:none}
+.tete ul{display:flex;flex-wrap:wrap;gap:.15rem 1.25rem;list-style:none;margin:0;padding:0}
+.tete li a{display:inline-block;padding-block:.3rem;text-decoration:none}
+.tete li a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.tete [aria-current]{font-weight:650;box-shadow:inset 0 -3px var(--tampon)}
+.p-index .tete .nom{display:none}
+.pied{margin-top:5rem;font-size:1rem;color:var(--encre2)}
+.pied .texte{border-left-color:transparent;padding-bottom:3rem}
+.pied .bloc{border-top:1px solid var(--filet);padding-top:1.5rem}
+
+/* Ouvertures */
+.ouverture{padding-block:clamp(2.5rem,8vw,6rem) clamp(1.5rem,4vw,3rem)}
+h1,h2,h3{font-family:var(--titre);text-wrap:balance;margin:0}
+h1{font-weight:640;font-size:clamp(2.6rem,9.2vw,5.6rem);line-height:1;letter-spacing:-.025em;max-width:12ch}
+.chapeau{font-size:clamp(1.2rem,2.4vw,1.45rem);line-height:1.45;max-width:35em;margin:1.75rem 0 0;text-wrap:pretty}
+.signature{margin:1.1rem 0 0;color:var(--encre2);font-size:1rem}
+
+/* Le registre : marge, filet, texte */
+.bloc{display:grid;grid-template-columns:var(--marge) minmax(0,1fr)}
+.texte{grid-column:2;grid-row:1;border-left:1px solid color-mix(in srgb,var(--tampon) 45%,transparent);padding:0 0 1.75rem 2rem}
+.texte>*{max-width:36rem}
+.marge{grid-column:1;grid-row:1;padding:.3rem 1.5rem 1.75rem 0;font-size:.8125rem;line-height:1.42;color:var(--encre2)}
+.marge ul{list-style:none;margin:0;padding:0;display:grid;gap:.7rem}
+.marge b{color:var(--encre);font-size:.9375rem}
+.marge a{overflow-wrap:anywhere}
+section .bloc:last-child>.texte{padding-bottom:0}
+main>section{margin-top:clamp(3.5rem,8vw,5.5rem)}
+main>header+section{margin-top:0}
+
+h2{font-weight:620;font-size:clamp(1.75rem,4vw,2.35rem);line-height:1.15;letter-spacing:-.012em;margin-bottom:1rem}
+.amorce{font-size:clamp(1.65rem,3.8vw,2.2rem);line-height:1.22}
+h3{font-weight:620;font-size:1.25rem;line-height:1.3;margin-bottom:.5rem}
+p{margin:0 0 1.05rem;text-wrap:pretty}
+.texte>ul:not([class]){margin:0 0 1.05rem;padding-left:1.15rem}
+.texte>ul:not([class])>li{margin-bottom:.4rem;padding-left:.2rem}
+.texte>ul ::marker{color:var(--tampon)}
+
+/* Un chiffre et son signe */
+.f{font-weight:650;text-decoration-color:var(--filet)}
+.f .u{white-space:nowrap}
+.amorce .f{font-weight:inherit}
+.g{width:.62em;height:.62em;color:var(--tampon);margin-left:.22em;vertical-align:.06em;overflow:visible}
+.cert{white-space:nowrap}
+.cert .g{width:.8em;height:.8em;margin:0 .1em 0 0;vertical-align:-.03em}
+.legende{margin:0 0 1.2rem;display:grid;gap:.7rem}
+.legende div{display:grid;grid-template-columns:7rem 1fr;gap:.25rem 1rem}
+.legende dt{font-weight:650}
+.legende .g{width:.85em;height:.85em;margin:0 .2em 0 0;vertical-align:-.04em}
+.legende dd{margin:0}
+
+blockquote{margin:.4rem 0 1.4rem}
+blockquote p{font-family:var(--titre);font-size:1.3rem;line-height:1.42;margin:0 0 .45rem}
+blockquote p::before{content:"«\a0"}
+blockquote p::after{content:"\a0»"}
+cite{font-style:normal;font-size:.9375rem;color:var(--encre2)}
+.renvoi{margin-top:1.6rem;font-weight:650}
+.aide{border:1px solid var(--tampon);border-radius:4px;padding:.8rem 1rem;font-size:1rem;margin-block:.4rem 1.2rem}
+.aide a{font-weight:650;white-space:nowrap}
+
+/* Les points */
+figure{margin:0}
+figcaption{font-size:.9375rem;line-height:1.45;color:var(--encre2);margin-top:.7rem;max-width:38rem}
+.pt-plein{fill:var(--encre)}
+.pt-accent{fill:var(--tampon)}
+.pt-creux{fill:none;stroke:var(--encre2)}
+.champ svg{display:block;width:100%;height:auto}
+.champ .petit{display:none}
+.plein-cadre{padding-block:1.5rem 2.25rem}
+.nepal .champ{position:relative}
+.nepal .declares{position:absolute;inset:0}
+@supports (animation-timeline:view()){
+  @media screen and (prefers-reduced-motion:no-preference){
+    .nepal .declares{animation:declarer linear both;animation-timeline:view();animation-range:cover 30% cover 62%}
+    @keyframes declarer{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+  }
+}
+.rang{margin:1.5rem 0 1.6rem}
+.rang>svg{display:block;max-width:100%;height:auto}
+.rang figcaption{color:var(--encre);font-size:1.0625rem;margin-top:.5rem}
+.pour100{margin:0;display:grid;gap:1rem}
+.pour100 div{display:grid;grid-template-columns:5.5rem 1fr;gap:1rem}
+.pour100 dt{font-weight:650;font-size:1rem}
+.pour100 dd{margin:0;font-size:.9375rem;color:var(--encre2)}
+.pour100 svg{display:block;max-width:100%;height:auto;margin:.35rem 0 .3rem}
+.texte figure:not(.rang){margin:1.2rem 0 1.6rem}
+
+.date{font-weight:650;color:var(--tampon);margin-bottom:.2rem}
+.jalon{margin-top:4rem!important}
+.vide{height:26rem;border:1px solid var(--encre2);border-top:0}
+.ecart{padding-block:1.25rem .5rem}
+.cle{list-style:none;padding:0;margin:0 0 1rem;font-size:1rem}
+.puce{display:inline-block;width:.7em;height:.7em;border-radius:50%;margin-right:.45em;background:var(--encre)}
+.puce.accent{background:var(--tampon)}
+.puce.creux{background:none;border:1.5px solid var(--encre2)}
+
+/* Tableaux */
+table{width:100%;border-collapse:collapse;font-size:.9375rem;line-height:1.45;margin-bottom:3rem}
+caption{text-align:left;font-family:var(--titre);font-weight:620;font-size:1.5rem;padding-bottom:.6rem}
+th,td{text-align:left;vertical-align:top;padding:.7rem 1rem .7rem 0;border-top:1px solid var(--filet);font-weight:400}
+thead th{color:var(--encre2);font-size:.875rem;padding-block:.4rem;border-top:0}
+tbody th{font-weight:650;font-size:1.0625rem}
+.registre table{table-layout:fixed}
+.registre thead th:nth-child(1){width:17%}
+.registre thead th:nth-child(2){width:34%}
+.registre thead th:nth-child(3){width:17%}
+.registre thead th:nth-child(4){width:10%}
+.registre tr:target{background:var(--creme);box-shadow:-.75rem 0 var(--creme),-1rem 0 var(--tampon)}
+.limite{margin:.35rem 0 0;color:var(--encre2)}
+.controle{display:block;color:var(--encre2);font-size:.8125rem;margin-top:.2rem}
+.simple{margin:3rem 0 0;font-variant-numeric:tabular-nums}
+.simple td,.simple thead th:not(:first-child){text-align:right}
+.simple td:last-child,.simple th:last-child{padding-right:0}
+.filtre{display:flex;flex-wrap:wrap;gap:.6rem .8rem;align-items:center;margin:1.5rem 0 2.5rem;font-size:1rem}
+.filtre input,.filtre select{font:inherit;color:inherit;background:var(--papier);border:1px solid var(--encre2);border-radius:4px;padding:.45rem .6rem;min-height:2.75rem;max-width:100%}
+.filtre select{margin-right:.5rem}
+.filtre p{margin:0;color:var(--encre2)}
+.corrections{margin:0;display:grid;gap:.9rem}
+.corrections dt{font-weight:650}
+.corrections dd{margin:0}
+
+@media (max-width:52rem){
+  .bloc{display:block}
+  .texte{border-left:0;padding:0 0 .6rem}
+  .marge{border-left:2px solid var(--tampon);padding:0 0 0 .9rem;margin:.2rem 0 1.9rem}
+  .marge ul{gap:.55rem}
+  section .bloc:last-child>.marge{margin-bottom:0}
+  .registre table,.registre tbody,.registre tr,.registre th,.registre td,.registre caption{display:block;width:auto}
+  .registre thead{display:none}
+  .registre tr{border-top:1px solid var(--filet);padding:.9rem 0}
+  .registre th,.registre td{border:0;padding:0 0 .35rem}
+  .registre tbody th{font-size:1.25rem}
+  .registre td[data-c="Période"]::before{content:"Période : ";color:var(--encre2)}
+}
+@media (max-width:40rem){
+  body{font-size:1.0625rem}
+  .champ .grand{display:none}
+  .champ .petit{display:block}
+  .legende div,.pour100 div{grid-template-columns:1fr;gap:.1rem}
+  .simple{font-size:.875rem}
+  .simple th,.simple td{padding-right:.5rem}
+}
+@media print{
+  :root{--papier:#fff;--encre:#000;--encre2:#333;--tampon:#5c2a91;--filet:#999}
+  body{font-size:10.5pt}
+  .tete nav,.filtre,.renvoi{display:none}
+  section,.bloc{break-inside:auto}
+  h2,h3{break-after:avoid}
+}
