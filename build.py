@@ -9,6 +9,8 @@ Dans les pages (src/pages/*.html) :
     {{id|texte}}      même chose, avec un autre texte que la valeur
     {{!nom args}}     une figure ou un calcul (fonctions FIGURES plus bas)
     <bloc>…</bloc>    un passage : le texte, et en marge les notes des chiffres cités
+    <lecture>…</lecture>   ce que l'auteur en déduit, dans un autre caractère que les faits
+    <sommaire/>       la liste des titres h2 de la page qui ont un identifiant
 """
 import csv
 import html
@@ -23,10 +25,12 @@ SRC, SORTIE = RACINE / "src", RACINE / "docs"
 
 NOM = "2026, compté en personnes"
 DATE = "30 décembre 2026"
+DEPOT = "https://github.com/ouaisfieu/2026-en-chiffres"
 PAGES = [
     ("index.html", "L’année"),
     ("points.html", "Un point, une personne"),
     ("ecarts.html", "Entre deux chiffres"),
+    ("analyse.html", "Analyse"),
     ("ici.html", "Belgique et France"),
     ("chiffres.html", "Tous les chiffres"),
     ("methode.html", "Méthode"),
@@ -46,7 +50,7 @@ THEMES = {
     "disparus": "Disparaître", "tuer": "Être tué", "fuir": "Fuir", "faim": "Avoir faim",
     "soigner": "Tomber malade, guérir", "chaud": "Avoir chaud, avoir froid", "travailler": "Travailler",
     "posseder": "Posséder", "habiter": "Avoir un chez-soi", "parler": "Apprendre et parler",
-    "tenir": "Tenir", "naitre": "Naître", "ici": "Belgique et France",
+    "tenir": "Tenir", "naitre": "Naître", "ici": "Belgique et France", "comprendre": "Comprendre",
 }
 
 FINE, INSEC = "\u202f", "\u00a0"
@@ -152,6 +156,10 @@ def motifs():
                        f'<circle class="pt-{style}" cx="{c}" cy="{c}" r="{r}"/></pattern>')
         out.append(f'<pattern id="p-creux-{pas}" width="{pas}" height="{pas}" patternUnits="userSpaceOnUse">'
                    f'<circle class="pt-creux" cx="{c}" cy="{c}" r="{r - trait/2 + .1:.2f}" stroke-width="{trait}"/></pattern>')
+    out.append('<pattern id="p-carre-8" width="8" height="8" patternUnits="userSpaceOnUse">'
+               '<rect class="pt-accent" x="1" y="1" width="6" height="6"/></pattern>'
+               '<pattern id="p-carrecreux-8" width="8" height="8" patternUnits="userSpaceOnUse">'
+               '<rect class="pt-creux" x="1.5" y="1.5" width="5" height="5" stroke-width="1"/></pattern>')
     return "".join(out)
 
 
@@ -209,6 +217,67 @@ def fig_pour100(*lignes):
         out.append(f'<div><dt>{nom}</dt><dd><svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
                    f'aria-label="100 décès attendus, {plus} de plus">{rects}</svg><span>{plus} de plus</span></dd></div>')
     return f'<figure><dl class="pour100">{"".join(out)}</dl><figcaption>Pour 100 décès attendus, ceux qui se sont ajoutés, en violet. Première vague, du 18 juin au 3 juillet.</figcaption></figure>'
+
+
+def fig_sur100(legende, *lignes, styles=("plein", "creux")):
+    """« Nom:43 » ou « Nom:id-bas:id-haut » : cent ronds, dont une part est pleine."""
+    out = []
+    for ligne in lignes:
+        nom, *v = ligne.split(":")
+        k = int(v[0]) if len(v) == 1 else round(100 * n(v[0]) / n(v[1]))
+        rects, w, h = trace([(k, styles[0]), (100 - k, styles[1])], 50, 8)
+        out.append(f'<div><dt>{nom}</dt><dd><svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
+                   f'aria-label="{k} sur 100">{rects}</svg><span>{k} sur 100</span></dd></div>')
+    return f'<figure><dl class="pour100 large">{"".join(out)}</dl><figcaption>{legende}</figcaption></figure>'
+
+
+def fig_euros100(legende, *lignes):
+    """La même chose avec des carrés, qui valent de l'argent."""
+    return fig_sur100(legende, *lignes, styles=("carre", "carrecreux"))
+
+
+def fig_argent(legende, *lignes):
+    """« Nom:montant en millions de dollars » : un carré pour cent millions. L'argent a des carrés, les gens des ronds."""
+    out = []
+    for ligne in lignes:
+        nom, montant = ligne.split(":")
+        carres = int(montant) / 100
+        entiers = int(carres) if carres < 1 else round(carres)
+        if entiers:
+            corps, w, h = trace([(entiers, "carre")], 60, 8)
+        else:
+            corps, w, h = f'<rect class="pt-accent" x="1" y="1" width="{6 * carres:.1f}" height="6"/>', 480, 8
+        dit = f"{fr(entiers)} carrés" if entiers else "moins d’un demi-carré"
+        out.append(f'<div><dt>{nom}</dt><dd><svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
+                   f'aria-label="{dit}">{corps}</svg><span>{dit}</span></dd></div>')
+    return f'<figure><dl class="pour100 large">{"".join(out)}</dl><figcaption>{legende}</figcaption></figure>'
+
+
+# Habitants en 2025, Banque mondiale (SP.POP.TOTL) ; pour Gaza, déduit de l'OCHA (1,4 million = 65 %).
+HABITANTS = {
+    "Soudan": 51_662_147, "Gaza": 2_150_000, "Liban": 5_849_421, "Belgique": 11_919_402, "Venezuela": 28_516_896,
+    "Népal": 29_618_118, "Ukraine": 38_980_376, "France": 68_997_455, "Iran": 92_417_681, "Nigeria": 237_527_782,
+    "Congo": 112_832_473,
+}
+
+
+def fig_habitants(*lignes):
+    """« Pays|id|ce qui a tué|style » : morts pour 100 000 habitants, un point par mort, du plus au moins."""
+    rangees = []
+    for ligne in lignes:
+        pays, ident, quoi, style = ligne.split(":")
+        taux = 100_000 * n(ident) / HABITANTS[pays]
+        rangees.append((taux, pays, ident, quoi, style))
+    corps = []
+    for taux, pays, ident, quoi, style in sorted(rangees, reverse=True):
+        rects, w, h = trace([(round(taux), style)], 25, 8)
+        un_sur = int(round(HABITANTS[pays] / n(ident), -1 if taux > 10 else -2))
+        corps.append(f'<tr><th scope="row">{pays}<span>{quoi}</span></th>'
+                     f'<td><svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" aria-hidden="true">{rects}</svg></td>'
+                     f'<td>{fr(round(taux))}</td><td>1 sur {fr(un_sur)}</td></tr>')
+    return ('<table class="habitants"><caption>Morts pour 100 000 habitants</caption><thead><tr><th scope="col">Où, et de quoi</th>'
+            '<th scope="col"><span class="vh">Dessin</span></th><th scope="col">Pour 100 000</th><th scope="col">Soit une personne</th></tr></thead>'
+            f'<tbody>{"".join(corps)}</tbody></table>')
 
 
 TOTAL_POINTS = []
@@ -324,7 +393,7 @@ def rendre(source):
             k, total, ident, legende = args
             c = citer(ident, notes)
             lien = f'<a class="f" href="chiffres.html#{ident}">{glyphe(c["t"], cache=False)}</a>'
-            return fig_rang(k, total, f"{legende} {lien}")
+            return fig_rang(k, total, f"{legende}{INSEC}{lien}")
         ident, _, texte = contenu.partition("|")
         c = citer(ident, notes)
         debut, espace, fin = typo(texte or ech(c["v"])).rpartition(" ")  # le signe reste collé au dernier mot
@@ -338,6 +407,10 @@ def rendre(source):
                  if notes else "")
         return f'<div class="bloc"><div class="texte">{corps}</div>{marge}</div>'
 
+    titres = re.findall(r'<h2 id="([^"]+)">([^<{]+)</h2>', source)
+    source = source.replace("<sommaire/>", '<nav class="sommaire" aria-label="Dans cette page"><ul>' + "".join(
+        f'<li><a href="#{i}">{t}</a></li>' for i, t in titres) + "</ul></nav>")
+    source = source.replace("<lecture>", '<div class="lecture"><p class="voix">Ma lecture</p>').replace("</lecture>", "</div>")
     source = re.sub(r"\{\{(!champ.+?)\}\}", macro, source)  # d'abord : le total des points en dépend
     source = re.sub(r"<bloc>(.*?)</bloc>", bloc, source, flags=re.S)
     source = re.sub(r"\{\{(.+?)\}\}", macro, source, flags=re.S)
@@ -383,6 +456,7 @@ def page(fichier, titre_menu, brut):
 </main>
 <footer class="pied"><div class="bloc"><div class="texte">
 <p>Écrit par <a href="methode.html#qui">Claude</a>, une intelligence artificielle, et arrêté le {DATE.replace(" ", INSEC)}. Beaucoup de ces bilans seront révisés en 2027.</p>
+<p>Une erreur, une meilleure source, quelqu’un qui manque ? <a href="{DEPOT}/issues" rel="noopener">Dites-le sur GitHub</a>.</p>
 <p>Ce site ne dépose aucun cookie, ne mesure pas les visites et ne charge rien depuis un autre serveur. <a href="chiffres.html">Tous les chiffres</a> se téléchargent.</p>
 </div></div></footer>
 </body>

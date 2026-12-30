@@ -86,6 +86,12 @@ blockquote p{font-family:var(--titre);font-size:1.3rem;line-height:1.42;margin:0
 blockquote p::before{content:"«\a0"}
 blockquote p::after{content:"\a0»"}
 cite{font-style:normal;font-size:.9375rem;color:var(--encre2)}
+/* La voix de l'auteur : l'autre caractère, sous une mention */
+.lecture{font-family:var(--titre);font-size:1.0625rem;line-height:1.6;margin:1.5rem 0 1.7rem;padding:1rem 1.25rem .1rem;background:var(--creme);border-radius:4px}
+.lecture .voix{font-weight:620;color:var(--tampon);font-size:1rem;margin-bottom:.35rem}
+.sommaire{margin:1.6rem 0 0}
+.sommaire ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.1rem 1.4rem}
+.sommaire a{display:inline-block;padding-block:.3rem}
 .renvoi{margin-top:1.6rem;font-weight:650}
 .aide{border:1px solid var(--tampon);border-radius:4px;padding:.8rem 1rem;font-size:1rem;margin-block:.4rem 1.2rem}
 .aide a{font-weight:650;white-space:nowrap}
@@ -116,6 +122,17 @@ figcaption{font-size:.9375rem;line-height:1.45;color:var(--encre2);margin-top:.7
 .pour100 dd{margin:0;font-size:.9375rem;color:var(--encre2)}
 .pour100 svg{display:block;max-width:100%;height:auto;margin:.35rem 0 .3rem}
 .texte figure:not(.rang){margin:1.2rem 0 1.6rem}
+
+.large div{grid-template-columns:9.5rem 1fr}
+.habitants th span{display:block;font-weight:400;font-size:.9375rem;color:var(--encre2)}
+.habitants td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.habitants td:nth-child(2){text-align:left;width:14rem}
+.habitants thead th:nth-child(n+3){text-align:right}
+.habitants td:last-child,.habitants th:last-child{padding-right:0}
+.habitants svg{display:block;margin-top:.4rem;max-width:100%;height:auto}
+.suivi th:first-child{width:22%}
+.suivi td:nth-child(2){width:34%}
+.suivi td:last-child{padding-right:0}
 
 .date{font-weight:650;color:var(--tampon);margin-bottom:.2rem}
 .jalon{margin-top:4rem!important}
@@ -171,6 +188,16 @@ tbody th{font-weight:650;font-size:1.0625rem}
   .legende div,.pour100 div{grid-template-columns:1fr;gap:.1rem}
   .simple{font-size:.875rem}
   .simple th,.simple td{padding-right:.5rem}
+  .habitants{font-size:.875rem}
+  .habitants th,.habitants td{padding-right:.6rem}
+  .habitants tbody th{font-size:1rem}
+  .habitants th span{font-size:.8125rem}
+  .habitants td:nth-child(2){width:7.5rem}
+  .habitants td:nth-child(3),.habitants thead th:nth-child(3){display:none}
+  .suivi table,.suivi,.suivi tbody,.suivi tr,.suivi th,.suivi td{display:block;width:auto!important}
+  .suivi thead{display:none}
+  .suivi tr{border-top:1px solid var(--filet);padding:.8rem 0}
+  .suivi th,.suivi td{border:0;padding:0 0 .3rem}
 }
 @media print{
   :root{--papier:#fff;--encre:#000;--encre2:#333;--tampon:#5c2a91;--filet:#999}

@@ -12,6 +12,7 @@ Textes, vérifications et construction : Claude, une intelligence artificielle d
 | `points.html` | Les morts qu'on a pu compter, un point par personne, à échelle constante |
 | `ecarts.html` | Sept événements dont les bilans se contredisent, et pourquoi |
 | `ici.html` | Belgique et France |
+| `analyse.html` | Ce que l'auteur en comprend : mécanismes, décisions, argent, limites, et ce qui pourrait lui donner tort |
 | `chiffres.html` | Le registre complet, à chercher ou à télécharger (CSV, JSON) |
 | `methode.html` | Qui écrit, comment les chiffres ont été vérifiés, ce qui a été corrigé, ce qui manque |
 
@@ -27,6 +28,10 @@ python3 outils/verifier.py    # liens, ancres, sources, points recomptés
 Python 3.9 ou plus récent suffit, sans rien installer.
 
 Clés de `data/chiffres.json` : `v` la valeur affichée, `n` le nombre entier quand il sert à dessiner, `q` ce qui est mesuré, `p` la période, `t` la certitude (`compte`, `declare`, `estime`, `modele`), `s` la source, `u` son adresse, `d` sa date, `c` le contrôle effectué (`source`, `presse`, `corpus`), `l` la limite à connaître.
+
+Dans les pages, `{{identifiant}}` insère un chiffre du registre avec son signe de certitude et sa source en marge. `<lecture>…</lecture>` encadre une interprétation de l'auteur, pour qu'on la distingue des faits. `<sommaire/>` liste les titres de la page.
+
+Dans les dessins, un rond est une personne et un carré est de l'argent.
 
 ## Mettre en ligne
 
