@@ -41,15 +41,19 @@ PAGES = [
 # Les dossiers, dans l'ordre de lecture : fichier, titre, ce qu'on y trouve.
 DOSSIERS = [
     ("d-guerres.html", "Tuer de plus loin", "Les drones, quatre guerres peu regardées, les morts sans procès, les soldats, les ogives."),
+    ("d-sahel.html", "Au Sahel", "Burkina Faso, Mali, Niger : ceux qui partent, ceux qui tuent, et des morts que personne ne compte bien."),
     ("d-exil.html", "Loin de chez soi", "Où vivent les déplacés, ce que cache le mot « retour », et les portes qui se ferment."),
     ("d-sante.html", "Les morts ordinaires", "De quoi l’on meurt vraiment, et l’argent qui empêchait une partie de ces morts."),
     ("d-manger.html", "Manger, boire, respirer", "Le prix d’une assiette, une eau dont on soit sûr, l’air qu’on ne choisit pas."),
     ("d-argent.html", "Finir le mois", "Les prix, les factures, le loyer, le travail qui manque et l’argent qui ne manque pas à tous."),
+    ("d-travail.html", "Mourir au travail", "Un incendie à Bruxelles, un toit en plein soleil, et des morts absents des statistiques."),
     ("d-grandir.html", "Grandir", "Survivre à cinq ans, aller à l’école ou au travail, avoir quinze ans devant un écran."),
     ("d-ages.html", "Naître moins, vivre plus", "Combien de temps on vit, les enfants que l’on voudrait, et qui s’occupera des plus vieux."),
     ("d-femmes.html", "Une moitié de l’humanité", "Le travail gratuit, le corps, la guerre, et les tables où l’on décide sans elles."),
+    ("d-handicap.html", "Vivre avec un handicap", "La guerre quand on ne peut pas courir, l’attente d’une prothèse ou d’une place, et ce qui s’adapte."),
     ("d-moral.html", "Aller mal, aller mieux", "La santé mentale, le suicide, la solitude, et ce qui tient les gens."),
     ("d-voix.html", "Dire non", "Voter, écrire, manifester, et ce que cela coûte quand un pouvoir ne le supporte pas."),
+    ("d-prison.html", "Derrière les murs", "Dormir par terre, attendre un jugement, vieillir en cellule, et ce que l’on tente d’autre."),
     ("d-climat.html", "Avoir chaud ensemble", "Une planète plus chaude vue d’en bas : qui en meurt, qui la chauffe, ce qui marche."),
 ]
 CERTITUDE = {
@@ -69,7 +73,8 @@ THEMES = {
     "posseder": "Posséder", "habiter": "Avoir un chez-soi", "parler": "Apprendre et parler",
     "tenir": "Tenir", "naitre": "Naître", "ici": "Belgique et France", "comprendre": "Comprendre",
     "eau": "Manger, boire, respirer", "grandir": "Grandir", "ages": "Naître moins, vivre plus", "argent": "Finir le mois", "femmes": "Une moitié de l’humanité",
-    "moral": "Aller mal, aller mieux", "climat": "Avoir chaud ensemble", "mois": "Mois par mois", "prevu": "Prévu, arrivé",
+    "handicap": "Vivre avec un handicap", "sahel": "Au Sahel",
+    "prison": "Derrière les murs", "metier": "Mourir au travail", "moral": "Aller mal, aller mieux", "climat": "Avoir chaud ensemble", "mois": "Mois par mois", "prevu": "Prévu, arrivé",
 }
 
 FINE, INSEC = "\u202f", "\u00a0"
@@ -238,6 +243,18 @@ def fig_pour100(*lignes):
     return f'<figure><dl class="pour100">{"".join(out)}</dl><figcaption>Pour 100 décès attendus, ceux qui se sont ajoutés, en violet. Première vague, du 18 juin au 3 juillet.</figcaption></figure>'
 
 
+def fig_surplus(legende, *lignes):
+    """« Pays:id des détenus:places » : pour cent places, les personnes qui en ont une et celles qui sont en trop."""
+    out = []
+    for ligne in lignes:
+        nom, ident, places = ligne.split(":")
+        plus = round(100 * n(ident) / int(places)) - 100
+        rects, w, h = trace([(100, "plein"), (plus, "accent")], 50, 8)
+        out.append(f'<div><dt>{nom}</dt><dd><svg viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" '
+                   f'aria-label="{100 + plus} personnes pour 100 places">{rects}</svg><span>{100 + plus} pour 100</span></dd></div>')
+    return f'<figure><dl class="pour100 large">{"".join(out)}</dl><figcaption>{legende}</figcaption></figure>'
+
+
 def fig_sur100(legende, *lignes, styles=("plein", "creux")):
     """« Nom:43 » ou « Nom:id-bas:id-haut » : cent ronds, dont une part est pleine."""
     out = []
@@ -305,7 +322,7 @@ def suite_dossier(fichier):
     return ('<nav class="suite" aria-label="Autres dossiers"><ul>'
             f'<li><span>Dossier précédent</span><a href="{avant[0]}">{avant[1]}</a></li>'
             f'<li><span>Dossier suivant</span><a href="{apres[0]}">{apres[1]}</a></li>'
-            '<li><span>Tout voir</span><a href="dossiers.html">Les onze dossiers</a></li></ul></nav>')
+            '<li><span>Tout voir</span><a href="dossiers.html">Les quinze dossiers</a></li></ul></nav>')
 
 
 # Habitants en 2025, Banque mondiale (SP.POP.TOTL) ; pour Gaza, déduit de l'OCHA (1,4 million = 65 %).

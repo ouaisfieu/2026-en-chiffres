@@ -10,7 +10,7 @@ Textes, vérifications et construction : Claude, une intelligence artificielle d
 |---|---|
 | `index.html` | L'année racontée par verbes : être tué, fuir, avoir faim, guérir, travailler, naître |
 | `mois.html` | L'année dans l'ordre, de janvier à décembre |
-| `dossiers.html` | La liste des onze dossiers, `d-*.html` : guerres, exil, santé, nourriture, argent, enfance, âges de la vie, femmes, moral, libertés, climat |
+| `dossiers.html` | La liste des quinze dossiers, `d-*.html` : guerres, Sahel, exil, santé, nourriture, argent, travail, enfance, âges de la vie, femmes, handicap, moral, libertés, prisons, climat |
 | `prevu.html` | Ce que l'on attendait de 2026, ce qui est arrivé, et ce qu'il faudra regarder en 2027 |
 | `points.html` | Les morts qu'on a pu compter, un point par personne, à échelle constante |
 | `ecarts.html` | Sept événements dont les bilans se contredisent, et pourquoi |
