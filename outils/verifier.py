@@ -23,7 +23,7 @@ class Page(HTMLParser):
     def __init__(self, nom):
         super().__init__()
         self.nom, self.ids, self.liens, self.titres, self.points = nom, [], [], [], {}
-        self.champ = None
+        self.champ = self.cle = None
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -44,10 +44,12 @@ class Page(HTMLParser):
             fautes.append(f"{self.nom} : style dans la page")
         if tag == "div" and "champ" in a.get("class", "").split():
             self.champ = a["aria-label"]
-        if tag == "svg" and self.champ and a.get("class") in ("grand", "petit"):
-            self.cle = (self.champ, a["class"], len(self.points))
-            self.points[self.cle] = 0
-        if tag == "rect" and self.champ:
+        if tag == "svg":
+            self.cle = None
+            if self.champ and a.get("class") in ("grand", "petit"):
+                self.cle = (self.champ, a["class"], len(self.points))
+                self.points[self.cle] = 0
+        if tag == "rect" and self.cle:
             pas = int(a["fill"].rstrip(")").rsplit("-", 1)[1])
             self.points[self.cle] += int(a["width"]) // pas * (int(a["height"]) // pas)
 
@@ -62,7 +64,7 @@ pages = {}
 for f in sorted(DOCS.glob("*.html")):
     p = pages[f.name] = Page(f.name)
     p.feed(f.read_text("utf-8"))
-    if re.search(r"\{\{|\}\}|<bloc>", f.read_text("utf-8")):
+    if re.search(r"\{\{|\}\}|<bloc>|<lecture>|<sommaire/>", f.read_text("utf-8")):
         fautes.append(f"{f.name} : macro non remplacée")
 
 externes = set()
